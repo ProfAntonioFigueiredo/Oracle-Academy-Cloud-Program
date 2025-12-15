@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Instrutor Oracle APEX - Oracle Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #F80000 0%, #FF6B35 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            border-bottom: 3px solid #F80000;
+        }
+        
+        .toc h2 {
+            color: #F80000;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        
+        .toc-list {
+            list-style: none;
+            columns: 2;
+            column-gap: 30px;
+        }
+        
+        .toc-item {
+            margin: 10px 0;
+            break-inside: avoid;
+        }
+        
+        .toc-item a {
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .toc-item a:hover {
+            background: #e9ecef;
+            color: #F80000;
+        }
+        
+        .toc-page {
+            color: #666;
+            font-weight: bold;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .pdf-page {
+            margin-bottom: 50px;
+            page-break-after: always;
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 30px;
+        }
+        
+        .page-header {
+            text-align: right;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .page-number {
+            color: #666;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        
+        .page-content {
+            line-height: 2;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: start;
+            margin: 30px 0 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 5px solid #ffc107;
+            border-radius: 4px;
+        }
+        
+        .section-number {
+            font-weight: bold;
+            color: #856404;
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+        
+        .section-text {
+            color: #333;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+        
+        .step {
+            display: flex;
+            align-items: start;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #F80000;
+            border-radius: 4px;
+        }
+        
+        .step-number {
+            font-weight: bold;
+            color: #F80000;
+            margin-right: 10px;
+            font-size: 1.1em;
+            min-width: 30px;
+        }
+        
+        .step-text {
+            flex: 1;
+            color: #333;
+        }
+        
+        .step-image, .page-image {
+            margin: 20px 0;
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .step-image img, .page-image img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .note-box {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .note-box strong {
+            color: #0c5460;
+        }
+        
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        
+        @media print {
+            .pdf-page {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Guia do Instrutor Oracle APEX</h1>
+            <p>Oracle Academy Cloud Program</p>
+        </header>
+        
+        <div class="toc">
+            <h2>Índice</h2>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <a href="#page-2">
+                        <span>1. Requesting Oracle Academy Cloud Program Oracle APEX accounts</span>
+                        <span class="toc-page">Pág. 2</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-3">
+                        <span>2. First Time Logging in to Oracle APEX – on an Autonomous Database</span>
+                        <span class="toc-page">Pág. 3</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-9">
+                        <span>3. Changing your Oracle APEX Cloud Password</span>
+                        <span class="toc-page">Pág. 9</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-11">
+                        <span>4. Unlocking/Locking your Oracle APEX Cloud Account</span>
+                        <span class="toc-page">Pág. 11</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-14">
+                        <span>5. Viewing Learner Schemas on Cloud</span>
+                        <span class="toc-page">Pág. 14</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-18">
+                        <span>6. Browsing Learner Database Objects on Cloud</span>
+                        <span class="toc-page">Pág. 18</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-18">
+                        <span>7. Checking Homework Assignments from the Script Repository on Cloud</span>
+                        <span class="toc-page">Pág. 18</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-19">
+                        <span>8. Disable Auto-Commit</span>
+                        <span class="toc-page">Pág. 19</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-23">
+                        <span>9. Sharing your Autonomous Database Instance with Learners</span>
+                        <span class="toc-page">Pág. 23</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-24">
+                        <span>1. Requesting Oracle Academy APEX accounts</span>
+                        <span class="toc-page">Pág. 24</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-27">
+                        <span>2. Logging in to Oracle Academy APEX</span>
+                        <span class="toc-page">Pág. 27</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-28">
+                        <span>3. Changing your Oracle Academy APEX Password</span>
+                        <span class="toc-page">Pág. 28</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-32">
+                        <span>5. Viewing Learner Schemas on Oracle Academy APEX</span>
+                        <span class="toc-page">Pág. 32</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="content">
+        <div class="pdf-page" id="page-1">
+            <div class="page-header">
+                <span class="page-number">Página 1</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <p>Oracle Academy Oracle APEX Instrutor Guide</p>
+                <p>Índice                Página</p>
+                <p>Usando Oracle Academy Cloud Program Oracle APEX em Autonomous Database………………….2</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Solicitando Oracle Academy Cloud Program Oracle APEX accounts ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">2.</span>
+                    <span class="section-text">Primeira Vez Entrando em Oracle APEX – on an Autonomous Database ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">3.</span>
+                    <span class="section-text">Alterando sua Oracle APEX Cloud Senha ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">4.</span>
+                    <span class="section-text">Desbloqueando/Bloqueando your Oracle APEX Cloud Account ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">5.</span>
+                    <span class="section-text">Visualizando Aluno Schemas on Cloud ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">6.</span>
+                    <span class="section-text">Navegando Aluno Database Objects on Cloud ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">7.</span>
+                    <span class="section-text">Verificando Homework Assignments from the Script Repository on Cloud ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">8.</span>
+                    <span class="section-text">Desabilitar Auto-Commit ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">9.</span>
+                    <span class="section-text">Compartilhando your Autonomous Database Instance with Learners ...</span>
+                </h3>
+                <p>Usando Oracle Academy APEX ...........................................................................................................24</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Solicitando Oracle Academy APEX accounts ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">2.</span>
+                    <span class="section-text">Logging in to Oracle Academy APEX ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">3.</span>
+                    <span class="section-text">Alterando sua Oracle Academy APEX Senha ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">4.</span>
+                    <span class="section-text">Changing and/or Unlocking an Oracle Academy APEX Instrutor or Aluno Senha</span>
+                </h3>
+                <p>if you are locked out ........................................................................................................................... 29</p>
+                <h3 class="section-title">
+                    <span class="section-number">5.</span>
+                    <span class="section-text">Visualizando Aluno Schemas on Oracle Academy APEX ...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">6.</span>
+                    <span class="section-text">Navegando Aluno Database Objects in Oracle Academy APEX...</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">7.</span>
+                    <span class="section-text">Verificando Homework Assignments from the Script Repository in Oracle Academy</span>
+                </h3>
+                <p>APEX ........................................................................................................................................................ 33</p>
+                <p>Conteúdo para todos os ambientes APEX: ...............................................................................................34</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Como adicionar tables and data to APEX accounts...</span>
+                </h3>
+                <div class="page-image">
+                    <img src="images/page1_img1.jpg" alt="Imagem da página 1" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page1_img2.jpg" alt="Imagem da página 1" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-2">
+            <div class="page-header">
+                <span class="page-number">Página 2</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <p>Introdução</p>
+                <p>Este documento descreve the recursos administrativos of Oracle APEX that include instruções para</p>
+                <p>instrutores (com alunos) to Criar tables and add data to the APEX schemas provided by the</p>
+                <p>Oracle Academy.</p>
+                <p>Usando Oracle Academy Cloud Program Oracle APEX em Autonomous Database</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Solicitando Oracle Academy Cloud Program Oracle APEX accounts</span>
+                </h3>
+                <p>Oracle Academy Cloud Program (OACP)</p>
+                <p>Se você e seus alunos tiverem idade legal de maioridade em seu estado ou país and would like to</p>
+                <p>use APEX on an Autonomous Database – you can request an Oracle Academy member cloud</p>
+                <p>account. For help on Solicitando your accounts, por favor, consulte o bloco Plataformas de Nuvem e Software on</p>
+                <p>the member hub home Página e navegue até o link Oracle Academy Cloud Program.</p>
+                <h4 class="subsection-title">Quick Start APEX Cloud Guide for Instructors:</h4>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>Request personal Cloud Account.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page2_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Request Aluno Cloud Accounts.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page2_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Notify students that they will be receiving an email to set up their cloud accounts.</p>
+                    </div>
+                </div>
+                <h3 class="section-title">
+                    <span class="section-number">4.</span>
+                    <span class="section-text">Once students have setup Cloud accounts – see Autonomous Database Startup Guide to</span>
+                </h3>
+                <p>Criar Autonomous Database instance.</p>
+                <h3 class="section-title">
+                    <span class="section-number">5.</span>
+                    <span class="section-text">Once Autonomous Database is created – see instructions in this guide to Criar APEX</span>
+                </h3>
+                <p>Espaço de Trabalho.</p>
+                <h4 class="subsection-title">Quick Start APEX Cloud Guide for Learners:</h4>
+                <div class="note-box">
+                    <strong>📝 Nota:</strong> It is recommended that students keep all passwords associated with their Cloud, Autonomous
+                </div>
+                <p>DB, and APEX account the same.</p>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>Look for Cloud account setup email – set up account – document Senha.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Follow Instrutor’s instruções para setting up Autonomous Database.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Follow Instrutor’s instruções para creating APEX Espaço de Trabalho.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>Email your Instrutor the link to your APEX Espaço de Trabalho.   (see APEX Aluno Guide)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-3">
+            <div class="page-header">
+                <span class="page-number">Página 3</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">2.</span>
+                    <span class="section-text">Primeira Vez Entrando em Oracle APEX – on an Autonomous Database</span>
+                </h3>
+                <h4 class="subsection-title">Creating APEX Cloud Espaço de Trabalho:</h4>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>Entre em your Conta Oracle Cloud.</p>
+                        <p>Clique the Navigation Menu (top left), Selecione Oracle Database and Autonomous Database.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page3_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Clique <Your Database> from the list.</p>
+                        <p>Nota:  Se seu banco de dados estiver parado (sem atividade por um período de 7 dias consecutivos) see the</p>
+                        <p>Autonomous Database Startup guide for instructions on restarting your Autonomous</p>
+                        <p>Database.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page3_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page3_img3.jpg" alt="Imagem da página 3" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page3_img4.jpg" alt="Imagem da página 3" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-4">
+            <div class="page-header">
+                <span class="page-number">Página 4</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Clique Database actions, Ver todos database actions.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page4_img1.jpg" alt="Imagem do passo 3" />
+                </div>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>Selecione APEX under the Development section.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page4_img2.jpg" alt="Imagem do passo 4" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page4_img3.png" alt="Imagem da página 4" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page4_img4.jpg" alt="Imagem da página 4" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-5">
+            <div class="page-header">
+                <span class="page-number">Página 5</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">5.</span>
+                    <span class="section-text">Entre em Administration Services using the Senha supplied for Administrador credentials</span>
+                </h3>
+                <p>ao criar sua instância do Autonomous Database, Clique Entre em Administration.</p>
+                <div class="page-image">
+                    <img src="images/page5_img1.jpg" alt="Imagem da página 5" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page5_img2.jpg" alt="Imagem da página 5" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page5_img3.jpg" alt="Imagem da página 5" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page5_img4.jpg" alt="Imagem da página 5" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-6">
+            <div class="page-header">
+                <span class="page-number">Página 6</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">6.</span>
+                    <div class="step-content">
+                        <p>Given this is your first-time entering APEX, Clique Criar Espaço de Trabalho.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page6_img1.jpg" alt="Imagem do passo 6" />
+                </div>
+                <div class="step">
+                    <span class="step-number">7.</span>
+                    <div class="step-content">
+                        <p>Selecione New Esquema.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page6_img2.jpg" alt="Imagem do passo 7" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page6_img3.jpg" alt="Imagem da página 6" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page6_img4.jpg" alt="Imagem da página 6" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-7">
+            <div class="page-header">
+                <span class="page-number">Página 7</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">8.</span>
+                    <div class="step-content">
+                        <p>For Espaço de Trabalho Name Digite an appropriate name.</p>
+                        <p>Digite a Senha to be used for APEX.</p>
+                        <p>(follow Oracle Senha guidelines shown here)</p>
+                        <p>(Nota:  It is recommended this remain the same as your Admin Senha)</p>
+                        <p>Clique Criar Espaço de Trabalho.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page7_img1.jpg" alt="Imagem do passo 8" />
+                </div>
+                <div class="step">
+                    <span class="step-number">9.</span>
+                    <div class="step-content">
+                        <p>Clique on the link within the success message.</p>
+                        <p>Nota:  If you miss the above link then to switch, Clique your Admin account at the top right and</p>
+                        <p>Selecione Sair.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page7_img2.jpg" alt="Imagem do passo 9" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page7_img3.png" alt="Imagem da página 7" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page7_img4.jpg" alt="Imagem da página 7" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-8">
+            <div class="page-header">
+                <span class="page-number">Página 8</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">10.</span>
+                    <div class="step-content">
+                        <p>Entre em your new Espaço de Trabalho using credentials established in step 8.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page8_img1.jpg" alt="Imagem do passo 10" />
+                </div>
+                <div class="step">
+                    <span class="step-number">11.</span>
+                    <div class="step-content">
+                        <p>You will see your Espaço de Trabalho at the top right.  Begin using APEX!</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page8_img2.jpg" alt="Imagem do passo 11" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page8_img3.jpg" alt="Imagem da página 8" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page8_img4.jpg" alt="Imagem da página 8" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-9">
+            <div class="page-header">
+                <span class="page-number">Página 9</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">3.</span>
+                    <span class="section-text">Alterando sua Oracle APEX Cloud Senha</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Entre em your Conta Oracle Cloud, Clique <Your Database> from the list, Clique the Database</span>
+                </h3>
+                <p>actions dropdown and Selecione SQL.</p>
+                <h3 class="section-title">
+                    <span class="section-number">2.</span>
+                    <span class="section-text">If not already, Entre com Nome de usuário Admin and your Admin Senha established when</span>
+                </h3>
+                <p>first creating your APEX account.</p>
+                <div class="note-box">
+                    <strong>📝 Nota:</strong> If you need to reset your Admin Senha consulte o guia de Inicialização do Autonomous Database.
+                </div>
+                <div class="page-image">
+                    <img src="images/page9_img1.jpg" alt="Imagem da página 9" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page9_img2.jpg" alt="Imagem da página 9" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page9_img3.png" alt="Imagem da página 9" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page9_img4.jpg" alt="Imagem da página 9" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-10">
+            <div class="page-header">
+                <span class="page-number">Página 10</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">3.</span>
+                    <span class="section-text">Once in SQL Developer – Digite the following command to reset your Senha:</span>
+                </h3>
+                <p>alter user <APEX user name> identified by <new Senha></p>
+                <p>(follow Oracle Senha guidelines shown here)</p>
+                <p>Clique the Run button – you will see a message that Senha has been altered.</p>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>You can now log into APEX using the new Senha.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page10_img1.jpg" alt="Imagem do passo 4" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page10_img2.jpg" alt="Imagem da página 10" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page10_img3.jpg" alt="Imagem da página 10" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page10_img4.jpg" alt="Imagem da página 10" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-11">
+            <div class="page-header">
+                <span class="page-number">Página 11</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">4.</span>
+                    <span class="section-text">Desbloqueando/Bloqueando your Oracle APEX Cloud Account</span>
+                </h3>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>Entre em your Conta Oracle Cloud, Clique <Your Database> from the list.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page11_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Clique Database actions, Ver todos database actions.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page11_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Selecione APEX under the Development section.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page11_img3.png" alt="Imagem do passo 3" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page11_img4.jpg" alt="Imagem da página 11" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-12">
+            <div class="page-header">
+                <span class="page-number">Página 12</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">4.</span>
+                    <span class="section-text">Entre em Administration Services using the Senha supplied for Administrador credentials</span>
+                </h3>
+                <p>ao criar sua instância do Autonomous Database, Clique Entre em Administration.</p>
+                <div class="page-image">
+                    <img src="images/page12_img1.jpg" alt="Imagem da página 12" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page12_img2.jpg" alt="Imagem da página 12" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page12_img3.jpg" alt="Imagem da página 12" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page12_img4.jpg" alt="Imagem da página 12" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-13">
+            <div class="page-header">
+                <span class="page-number">Página 13</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">5.</span>
+                    <span class="section-text">Clique on Manage Workspaces and then Manage Developers and Users</span>
+                </h3>
+                <div class="step">
+                    <span class="step-number">6.</span>
+                    <div class="step-content">
+                        <p>Selecione a user and the Criar/Edit User Página appears then scroll down to Account Privileges.</p>
+                        <p>Using the Account Availability dropdown, Selecione the Unlocked option to make the account</p>
+                        <p>available , or Locked to make the account unavailable.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page13_img1.jpg" alt="Imagem do passo 6" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page13_img2.jpg" alt="Imagem da página 13" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page13_img3.jpg" alt="Imagem da página 13" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page13_img4.jpg" alt="Imagem da página 13" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-14">
+            <div class="page-header">
+                <span class="page-number">Página 14</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">5.</span>
+                    <span class="section-text">Visualizando Aluno Schemas on Cloud</span>
+                </h3>
+                <p>To view a Aluno’s work you must have the Aluno add you as a user.  You will then be able to login</p>
+                <p>to the Aluno’s Espaço de Trabalho and view their saved queries and procedures.</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">The Aluno must logon to APEX and Selecione Manage Users and Groups from the</span>
+                </h3>
+                <p>Administration drop down.</p>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Clique Criar User.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page14_img1.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page14_img2.jpg" alt="Imagem da página 14" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page14_img3.jpg" alt="Imagem da página 14" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page14_img4.jpg" alt="Imagem da página 14" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-15">
+            <div class="page-header">
+                <span class="page-number">Página 15</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">3.</span>
+                    <span class="section-text">Supply a Nome de usuário, Email Address, make the account a Espaço de Trabalho Administrador and</span>
+                </h3>
+                <p>provide a Senha.</p>
+                <p>(Nota: It is suggested that for ease of use that the Aluno use the standard Nome de usuário of</p>
+                <p>teacher_1 and Senha of “Teacher12345”)</p>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>The teacher account now appears in the Aluno’s list of Users.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page15_img1.jpg" alt="Imagem do passo 4" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page15_img2.jpg" alt="Imagem da página 15" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page15_img3.jpg" alt="Imagem da página 15" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page15_img4.jpg" alt="Imagem da página 15" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-16">
+            <div class="page-header">
+                <span class="page-number">Página 16</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">5.</span>
+                    <div class="step-content">
+                        <p>The Aluno must now provide the Instrutor with a link to their APEX account.</p>
+                        <p>a. Go back to the Autonomous Database details Página and Clique Database actions, View</p>
+                        <p>all database actions.</p>
+                        <p>b. Right Clique the APEX box and Selecione “copy link address”.  Provide this address to your</p>
+                        <p>Instrutor.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page16_img1.jpg" alt="Imagem do passo 5" />
+                </div>
+                <h4 class="subsection-title">Nota:  The link will look something like this:</h4>
+                <p>https://s999999999-oadb.adb.us-city-1.oraclecloudapps.com/ords/APEX</p>
+                <div class="page-image">
+                    <img src="images/page16_img2.jpg" alt="Imagem da página 16" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page16_img3.png" alt="Imagem da página 16" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page16_img4.jpg" alt="Imagem da página 16" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-17">
+            <div class="page-header">
+                <span class="page-number">Página 17</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">6.</span>
+                    <span class="section-text">The Instrutor can now use this link to the Aluno’s Autonomous Database APEX instance</span>
+                </h3>
+                <p>and Entre em the Aluno Espaço de Trabalho using the teacher Nome de usuário and Senha created by</p>
+                <p>the Aluno.</p>
+                <div class="note-box">
+                    <strong>📝 Nota:</strong> The Instrutor should have a spreadsheet or method of keeping track of Aluno APEX
+                </div>
+                <p>URL links for future use.</p>
+                <h3 class="section-title">
+                    <span class="section-number">7.</span>
+                    <span class="section-text">Once logged in the Instrutor can view the Aluno’s saved queries and procedures by clicking</span>
+                </h3>
+                <p>the Saved SQL tab in the results window.</p>
+                <div class="note-box">
+                    <strong>📝 Nota:</strong> The Instrutor account will not display history for the Aluno account.
+                </div>
+                <div class="note-box">
+                    <strong>📝 Nota:</strong> Another option for Verificando homework assignments is to instruct learners to copy and
+                </div>
+                <p>paste SQL code and/or results, and then paste them into a word processing program to</p>
+                <p>submit as evidence of completion.</p>
+                <div class="page-image">
+                    <img src="images/page17_img1.jpg" alt="Imagem da página 17" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page17_img2.jpg" alt="Imagem da página 17" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page17_img3.jpg" alt="Imagem da página 17" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page17_img4.jpg" alt="Imagem da página 17" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-18">
+            <div class="page-header">
+                <span class="page-number">Página 18</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">6.</span>
+                    <span class="section-text">Navegando Aluno Database Objects on Cloud</span>
+                </h3>
+                <p>To view a Aluno’s work you must have the Aluno add you as a user.  You will then be able to login</p>
+                <p>to the Aluno’s Espaço de Trabalho and view their database objects from the SQL Workshop Object Browser.</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Follow steps 1 through 5 from Visualizando Aluno Schemas (#4) to add an Instrutor account to</span>
+                </h3>
+                <p>Aluno Espaço de Trabalho.</p>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Once logged in to the Instrutor account Clique on SQL Workshop and then Object Browser.</p>
+                        <p>The objects for that Aluno will display.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page18_img1.jpg" alt="Imagem do passo 2" />
+                </div>
+                <h3 class="section-title">
+                    <span class="section-number">7.</span>
+                    <span class="section-text">Verificando Homework Assignments from the Script Repository on Cloud</span>
+                </h3>
+                <p>To view a Aluno’s work you must have the Aluno add you as a user.  You will then be able to login</p>
+                <p>to the Aluno’s Espaço de Trabalho and view their scripts by selecting SQL Scripts from the SQL Workshop.</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Follow steps 1 through 5 from Visualizando Aluno Schemas (#4) to add an Instrutor account to</span>
+                </h3>
+                <p>Aluno Espaço de Trabalho.</p>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Once logged in to the Instrutor account Clique on SQL Workshop and then SQL Scripts.  The</p>
+                        <p>scripts for that Aluno will display.</p>
+                        <p>To narrow the list, type in the name of the files you are searching for in the Script text box</p>
+                        <p>Nota:  Another option for Verificando homework assignments is to instruct learners to copy and</p>
+                        <p>paste SQL code and/or results, and then paste them into a word processing program to</p>
+                        <p>submit as evidence of completion.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page18_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page18_img3.jpg" alt="Imagem da página 18" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page18_img4.jpg" alt="Imagem da página 18" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-19">
+            <div class="page-header">
+                <span class="page-number">Página 19</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">8.</span>
+                    <span class="section-text">Desabilitar Auto-Commit</span>
+                </h3>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>At the APEX login Página, Clique the Administration Services link.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page19_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <h3 class="section-title">
+                    <span class="section-number">2.</span>
+                    <span class="section-text">Digite the Admin Senha for your Autonomous Database, and Clique Entre em</span>
+                </h3>
+                <p>Administration.</p>
+                <div class="page-image">
+                    <img src="images/page19_img2.jpg" alt="Imagem da página 19" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page19_img3.jpg" alt="Imagem da página 19" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page19_img4.jpg" alt="Imagem da página 19" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-20">
+            <div class="page-header">
+                <span class="page-number">Página 20</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Clique the Manage Instance icon.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page20_img1.jpg" alt="Imagem do passo 3" />
+                </div>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>Under Instance Settings, Clique Feature Configuration.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page20_img2.jpg" alt="Imagem do passo 4" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page20_img3.png" alt="Imagem da página 20" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page20_img4.png" alt="Imagem da página 20" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-21">
+            <div class="page-header">
+                <span class="page-number">Página 21</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">5.</span>
+                    <div class="step-content">
+                        <p>Change the setting for Enable Transactional SQL Commands to “Yes”.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page21_img1.jpg" alt="Imagem do passo 5" />
+                </div>
+                <div class="step">
+                    <span class="step-number">6.</span>
+                    <div class="step-content">
+                        <p>Clique Apply Changes.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page21_img2.jpg" alt="Imagem do passo 6" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page21_img3.jpg" alt="Imagem da página 21" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page21_img4.jpg" alt="Imagem da página 21" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-22">
+            <div class="page-header">
+                <span class="page-number">Página 22</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">7.</span>
+                    <div class="step-content">
+                        <p>Sign out of the Admin account.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page22_img1.jpg" alt="Imagem do passo 7" />
+                </div>
+                <div class="step">
+                    <span class="step-number">8.</span>
+                    <div class="step-content">
+                        <p>Entre em your APEX Espaço de Trabalho.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page22_img2.jpg" alt="Imagem do passo 8" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page22_img3.jpg" alt="Imagem da página 22" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page22_img4.png" alt="Imagem da página 22" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-23">
+            <div class="page-header">
+                <span class="page-number">Página 23</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">9.</span>
+                    <span class="section-text">Go to SQL Workshop > SQL commands, and you should now see the Autocommit</span>
+                </h3>
+                <p>checkbox.</p>
+                <div class="step">
+                    <span class="step-number">10.</span>
+                    <div class="step-content">
+                        <p>Un-check the box to enable COMMIT and ROLLBACK commands to be issued.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page23_img1.jpg" alt="Imagem do passo 10" />
+                </div>
+                <h3 class="section-title">
+                    <span class="section-number">9.</span>
+                    <span class="section-text">Compartilhando your Autonomous Database Instance with Learners</span>
+                </h3>
+                <p>There is an option available if you are not able to (or choose not to)  request Aluno cloud accounts</p>
+                <p>– you can share your Autonomous Database Instance with your learners.</p>
+                <p>Please see the “Compartilhando an Autonomous Database Instance with Learners Guide” in the Oracle</p>
+                <p>Academy Cloud Program link in the Cloud & Software Platforms tile on the Member Hub home</p>
+                <p>Página.</p>
+                <div class="page-image">
+                    <img src="images/page23_img2.jpg" alt="Imagem da página 23" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page23_img3.png" alt="Imagem da página 23" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-24">
+            <div class="page-header">
+                <span class="page-number">Página 24</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <p>Usando Oracle Academy APEX</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Solicitando Oracle Academy APEX accounts</span>
+                </h3>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">To request Oracle Academy APEX accounts, log on to the Member Hub at</span>
+                </h3>
+                <p>academy.oracle.com.  The request process can be found in the Cloud & Software Platforms</p>
+                <p>tile.</p>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Choose Oracle Academy APEX.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page24_img1.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page24_img2.jpg" alt="Imagem da página 24" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page24_img3.jpg" alt="Imagem da página 24" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page24_img4.png" alt="Imagem da página 24" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-25">
+            <div class="page-header">
+                <span class="page-number">Página 25</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Digite the number of SQL or PL/SQL accounts you would like and Clique Submit.</p>
+                        <p>Nota: You can request additional accounts for an existing Espaço de Trabalho.</p>
+                        <p>You will see the workspaces listed here that are eligible to add accounts.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page25_img1.jpg" alt="Imagem do passo 3" />
+                </div>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>Once you submit the request above, you will receive an email with the APEX login names.</p>
+                        <p>You will receive a separate email with the temporary Senha that will be associated with</p>
+                        <p>ALL accounts.</p>
+                        <p>The first time that each login is used, you (and your Learners) will be required to change the</p>
+                        <p>Senha.  You should COPY AND PASTE the Senha provided in the email. More than</p>
+                        <p>three attempts to login with the incorrect Senha will result in your account being locked</p>
+                        <p>for security purposes.</p>
+                        <p>Admin accounts must be reviewed, verified, and unlocked by Oracle Academy staff.  This can</p>
+                        <p>take up to three business days.</p>
+                        <p>• If an Admin account is locked, contact us at  https://oracleacademy.custhelp.com</p>
+                        <p>with the Espaço de Trabalho and Admin Nome de usuário that is locked.</p>
+                        <p>• If a regular account becomes locked, refer to this guide item 4 below - Changing</p>
+                        <p>and/or Unlocking an Instrutor or Aluno Senha if you are locked out.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page25_img2.jpg" alt="Imagem do passo 4" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page25_img3.png" alt="Imagem da página 25" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page25_img4.png" alt="Imagem da página 25" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-26">
+            <div class="page-header">
+                <span class="page-number">Página 26</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <p>After an account is unlocked, it is recommended that you clear your browser cache, exit the</p>
+                <p>browser and restart the browser.</p>
+                <p>Instrutor and Aluno workspaces include an Admin login (used to manage the regular</p>
+                <p>login Senha and to view scripts and saved SQL queries), and a regular login to be used</p>
+                <p>with the curriculum.</p>
+                <h4 class="subsection-title">Example of APEX accounts for a member that is teaching a SQL course:</h4>
+                <h4 class="subsection-title">Teacher Accounts Example:</h4>
+                <p>Teacher Espaço de Trabalho:   US_A123_SQL_T01</p>
+                <p>Teacher Admin Nome de usuário:  US_A123_SQL_T01_ADMIN</p>
+                <p>Teacher Admin Senha:   Provided in email</p>
+                <p>Teacher Espaço de Trabalho:   US_A123_SQL_T01</p>
+                <p>Teacher Nome de usuário:    US_A123_SQL_T01_</p>
+                <p>Teacher Senha:    Provided in email</p>
+                <h4 class="subsection-title">Aluno Accounts Example:</h4>
+                <p>Aluno Espaço de Trabalho:   US_A123_SQL_Sxx</p>
+                <p>Aluno Admin Nome de usuário:   US_A123_SQL_Sxx_ADMIN</p>
+                <p>Aluno Admin Senha:   Provided in email</p>
+                <p>Aluno Espaço de Trabalho:   US_A123_SQL_Sxx</p>
+                <p>Aluno Nome de usuário:    US_A123_SQL_Sxx</p>
+                <p>Aluno Senha:    Provided in email</p>
+                <p>If you have requested 30 Aluno accounts, you will receive 62 accounts.  Two accounts for</p>
+                <p>the teacher (Admin and regular and two accounts for each Aluno.   In this example, xx is</p>
+                <p>replaced by 01, 02, 03… 30</p>
+                <p>Teachers – Use the Admin accounts to change yours or your Aluno’s passwords (see</p>
+                <p>instructions in this guide), Visualizando scripts, and Visualizando saved SQL queries.</p>
+                <p>Teachers and Aluno accounts – Use in class for running SQL queries.</p>
+                <div class="page-image">
+                    <img src="images/page26_img1.jpg" alt="Imagem da página 26" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page26_img2.jpg" alt="Imagem da página 26" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-27">
+            <div class="page-header">
+                <span class="page-number">Página 27</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">2.</span>
+                    <span class="section-text">Logging in to Oracle Academy APEX</span>
+                </h3>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>You can login to APEX using the account credentials in the email you received.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page27_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Begin using APEX!</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page27_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page27_img3.jpg" alt="Imagem da página 27" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page27_img4.jpg" alt="Imagem da página 27" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-28">
+            <div class="page-header">
+                <span class="page-number">Página 28</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">3.</span>
+                    <span class="section-text">Alterando sua Oracle Academy APEX Senha</span>
+                </h3>
+                <p>You will be required to change your Senha the first time you access APEX. If you wish to change</p>
+                <h4 class="subsection-title">your Senha again at a later date:</h4>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>Log into your account.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page28_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Clique the Administration icon.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page28_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Clique Change my Senha.</p>
+                        <p>As an Instrutor, if you have forgotten your account Senha you can use the Senha</p>
+                        <p>reset feature on the APEX sign-in Página and you will receive an email with a link to reset your</p>
+                        <p>Senha.</p>
+                        <p>Nota: This process is for Instrutor accounts only – for Aluno accounts please see the</p>
+                        <p>following process.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page28_img3.jpg" alt="Imagem do passo 3" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page28_img4.jpg" alt="Imagem da página 28" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-29">
+            <div class="page-header">
+                <span class="page-number">Página 29</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">4.</span>
+                    <span class="section-text">Changing and/or Unlocking an Oracle Academy APEX Instrutor or Aluno Senha if</span>
+                </h3>
+                <p>you are locked out</p>
+                <p>If you or one of your learners is locked out of their account you can log into an Admin account and</p>
+                <p>follow these steps to change and/or unlock the account Senha.</p>
+                <div class="note-box">
+                    <strong>📝 Nota:</strong> If you have forgotten or are locked out of an APEX Admin account please submit a help desk
+                </div>
+                <p>ticket by clicking here.</p>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>Log into the Admin account.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page29_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Clique the Administration icon.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page29_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Clique Manage Users and Groups.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page29_img3.jpg" alt="Imagem do passo 3" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page29_img4.jpg" alt="Imagem da página 29" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-30">
+            <div class="page-header">
+                <span class="page-number">Página 30</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>Clique to Selecione the account.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page30_img1.jpg" alt="Imagem do passo 4" />
+                </div>
+                <div class="step">
+                    <span class="step-number">5.</span>
+                    <div class="step-content">
+                        <p>Scroll down the Página to the Senha section.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page30_img2.jpg" alt="Imagem do passo 5" />
+                </div>
+                <div class="step">
+                    <span class="step-number">6.</span>
+                    <div class="step-content">
+                        <p>Type in the new Senha in the Senha and the Confirm Senha fields.</p>
+                        <p>Senha rules:  When you first login to each account, you must change the Senha to</p>
+                        <p>a unique Senha which contains at least 6 characters, with at least 1 numeric</p>
+                        <p>character, 1 upper-case alphabetic character and 1 special character (!"#$%&()``*+,-</p>
+                        <p>/:;<=>?_).</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page30_img3.jpg" alt="Imagem do passo 6" />
+                </div>
+                <div class="step">
+                    <span class="step-number">7.</span>
+                    <div class="step-content">
+                        <p>By default it is also mandatory to Digite an email address.  Use: user@user.com for Aluno</p>
+                        <p>accounts.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page30_img4.jpg" alt="Imagem do passo 7" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-31">
+            <div class="page-header">
+                <span class="page-number">Página 31</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">8.</span>
+                    <div class="step-content">
+                        <p>Then Clique Apply Changes.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page31_img1.jpg" alt="Imagem do passo 8" />
+                </div>
+                <h3 class="section-title">
+                    <span class="section-number">9.</span>
+                    <span class="section-text">If a Aluno account is locked, scroll to the Account Privileges section and change the</span>
+                </h3>
+                <p>Account Availability to Unlocked.</p>
+                <p>7 8</p>
+                <div class="page-image">
+                    <img src="images/page31_img2.jpg" alt="Imagem da página 31" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page31_img3.jpg" alt="Imagem da página 31" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page31_img4.jpg" alt="Imagem da página 31" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-32">
+            <div class="page-header">
+                <span class="page-number">Página 32</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">5.</span>
+                    <span class="section-text">Visualizando Aluno Schemas on Oracle Academy APEX</span>
+                </h3>
+                <p>As an Instrutor, you cannot view your Aluno’s schemas from the SQL Workshop. To view a</p>
+                <p>Aluno’s work you must logon to the Aluno’s Admin account which is provided for each Aluno</p>
+                <p>account.  You will then be able to Selecione the Aluno account Esquema and view their saved queries</p>
+                <p>and procedures.</p>
+                <p>(Nota: The Admin accounts will not display history for the Aluno account)</p>
+                <h3 class="section-title">
+                    <span class="section-number">6.</span>
+                    <span class="section-text">Navegando Aluno Database Objects in Oracle Academy APEX</span>
+                </h3>
+                <p>The Instrutor will have to logon to the Aluno’s Admin account to view objects in the Aluno’s</p>
+                <p>Esquema. From the Object Browser of the Aluno’s Admin account, an Instrutor can view the</p>
+                <p>Aluno’s database objects.</p>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>Clique the SQL Workshop tab.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page32_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Selecione the Aluno account Esquema.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page32_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="step">
+                    <span class="step-number">3.</span>
+                    <div class="step-content">
+                        <p>Clique on the Object Browser.  The Objects for that Aluno will display.</p>
+                        <p>2 3</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page32_img3.jpg" alt="Imagem do passo 3" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page32_img4.jpg" alt="Imagem da página 32" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-33">
+            <div class="page-header">
+                <span class="page-number">Página 33</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">7.</span>
+                    <span class="section-text">Verificando Homework Assignments from the Script Repository in Oracle Academy APEX</span>
+                </h3>
+                <p>Logging in to the Aluno Admin account will enable the Instrutor to view scripts saved by the</p>
+                <p>Aluno.</p>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">From the Aluno Admin account, view scripts by selecting SQL Scripts from the SQL</span>
+                </h3>
+                <p>Workshop.</p>
+                <h3 class="section-title">
+                    <span class="section-number">2.</span>
+                    <span class="section-text">To narrow the list, type in the name of the files you are searching for in the Script text box</span>
+                </h3>
+                <div class="note-box">
+                    <strong>📝 Nota:</strong> Another option for Verificando homework assignments is to instruct learners to copy and
+                </div>
+                <p>paste SQL code and/or results, and then paste them into a word processing program to</p>
+                <p>submit as evidence of completion.</p>
+                <div class="page-image">
+                    <img src="images/page33_img1.jpg" alt="Imagem da página 33" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page33_img2.jpg" alt="Imagem da página 33" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page33_img3.jpg" alt="Imagem da página 33" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page33_img4.jpg" alt="Imagem da página 33" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-34">
+            <div class="page-header">
+                <span class="page-number">Página 34</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h4 class="subsection-title">Conteúdo para todos os ambientes APEX:</h4>
+                <h3 class="section-title">
+                    <span class="section-number">1.</span>
+                    <span class="section-text">Como adicionar tables and data to APEX accounts</span>
+                </h3>
+                <p>In order to have access to the tables and data used throughout the course, a Script file, that can be</p>
+                <p>accessed in the member hub, must be run in the Instrutor account and all Aluno accounts.</p>
+                <p>The Instrutor should do this as a “run-through” with the class following the instructions below. This</p>
+                <p>method ensures that learners understand and can download and run the scripts in their own</p>
+                <p>schemas.</p>
+                <div class="step">
+                    <span class="step-number">1.</span>
+                    <div class="step-content">
+                        <p>To obtain the script go to the Course Downloads tile on the Member Hub home Página.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page34_img1.jpg" alt="Imagem do passo 1" />
+                </div>
+                <div class="step">
+                    <span class="step-number">2.</span>
+                    <div class="step-content">
+                        <p>Locate the course you are teaching and Selecione it.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page34_img2.jpg" alt="Imagem do passo 2" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page34_img3.jpg" alt="Imagem da página 34" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page34_img4.png" alt="Imagem da página 34" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-35">
+            <div class="page-header">
+                <span class="page-number">Página 35</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <h3 class="section-title">
+                    <span class="section-number">3.</span>
+                    <span class="section-text">Follow the process to download the course materials and locate the Oracle Academy</span>
+                </h3>
+                <p>Resources – language.zip file.  This zip file contains the database resources schemas and</p>
+                <p>scripts that you will need.  Once saved, unzip this file.</p>
+                <div class="step">
+                    <span class="step-number">4.</span>
+                    <div class="step-content">
+                        <p>Open APEX in your browser and login.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page35_img1.jpg" alt="Imagem do passo 4" />
+                </div>
+                <div class="step">
+                    <span class="step-number">5.</span>
+                    <div class="step-content">
+                        <p>Selecione SQL Workshop.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page35_img2.jpg" alt="Imagem do passo 5" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page35_img3.jpg" alt="Imagem da página 35" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page35_img4.jpg" alt="Imagem da página 35" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-36">
+            <div class="page-header">
+                <span class="page-number">Página 36</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">6.</span>
+                    <div class="step-content">
+                        <p>Selecione SQL Scripts.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page36_img1.jpg" alt="Imagem do passo 6" />
+                </div>
+                <div class="step">
+                    <span class="step-number">7.</span>
+                    <div class="step-content">
+                        <p>Clique Upload.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page36_img2.jpg" alt="Imagem do passo 7" />
+                </div>
+                <div class="step">
+                    <span class="step-number">8.</span>
+                    <div class="step-content">
+                        <p>Clique Choose File and navigate to the file you downloaded in Step 3.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page36_img3.jpg" alt="Imagem do passo 8" />
+                </div>
+                <h3 class="section-title">
+                    <span class="section-number">9.</span>
+                    <span class="section-text">Add a Script Name - SQL add all tables or PLSQL add all tables, leave File Character Set as</span>
+                </h3>
+                <p>default (Unicode UTF-8), and Clique Upload.</p>
+                <div class="page-image">
+                    <img src="images/page36_img4.jpg" alt="Imagem da página 36" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page36_img5.png" alt="Imagem da página 36" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page36_img6.jpg" alt="Imagem da página 36" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-37">
+            <div class="page-header">
+                <span class="page-number">Página 37</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">10.</span>
+                    <div class="step-content">
+                        <p>You will now see the Script listed. Clique the Run icon.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page37_img1.jpg" alt="Imagem do passo 10" />
+                </div>
+                <div class="step">
+                    <span class="step-number">11.</span>
+                    <div class="step-content">
+                        <p>Clique Run Now.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page37_img2.jpg" alt="Imagem do passo 11" />
+                </div>
+                <h3 class="section-title">
+                    <span class="section-number">12.</span>
+                    <span class="section-text">You can view the results, however, your first attempt to run the script will generate errors on</span>
+                </h3>
+                <p>the DROP statements due to the tables not already existing in the Esquema.</p>
+                <div class="page-image">
+                    <img src="images/page37_img3.jpg" alt="Imagem da página 37" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page37_img4.png" alt="Imagem da página 37" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page37_img5.jpg" alt="Imagem da página 37" />
+                </div>
+            </div>
+        </div>
+        <div class="pdf-page" id="page-38">
+            <div class="page-header">
+                <span class="page-number">Página 38</span>
+            </div>
+            <div class="page-content">
+                <p>Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other</p>
+                <p>names may be trademarks of their respective owners.</p>
+                <div class="step">
+                    <span class="step-number">13.</span>
+                    <div class="step-content">
+                        <p>Clique the SQL Workshop tab.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page38_img1.jpg" alt="Imagem do passo 13" />
+                </div>
+                <div class="step">
+                    <span class="step-number">14.</span>
+                    <div class="step-content">
+                        <p>Clique Object Browser.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page38_img2.jpg" alt="Imagem do passo 14" />
+                </div>
+                <div class="step">
+                    <span class="step-number">15.</span>
+                    <div class="step-content">
+                        <p>You should now see the tables listed on the left of the Object Browser Página.  These are the</p>
+                        <p>tables (and data) that will be used in the curriculum for your course(s).</p>
+                        <p>Nota: The Script can be run again at a later date to revert the Esquema to its original state in</p>
+                        <p>the event of a Aluno accidently modifying or deleting data.</p>
+                    </div>
+                </div>
+                <div class="step-image">
+                    <img src="images/page38_img3.jpg" alt="Imagem do passo 15" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page38_img4.jpg" alt="Imagem da página 38" />
+                </div>
+                <div class="page-image">
+                    <img src="images/page38_img5.jpg" alt="Imagem da página 38" />
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+    
+    <script>
+        // Smooth scroll para links do índice
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

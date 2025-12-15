@@ -1,0 +1,245 @@
+=== PÁGINA 1 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+1 
+Sharing an Autonomous Database Instance with 
+Learners Using Oracle APEX Guide: 
+ 
+Topic Details 
+Overview In this tutorial, you will create users and provide them with the 
+rights to access your Cloud Autonomous Database instance 
+from the web. 
+Key Concepts Provide APEX access to database users created in ADB 
+workspace 
+Difficulty Intermediate 
+Duration Approximately 15 minutes 
+Notes Completion of the Hands-On Lab – Oracle Cloud: 
+Autonomous Database Startup Guide and access to an active 
+ADB is required. 
+ 
+Using Application Express to Share Access to an Autonomous Database with 
+Learners 
+There are 2 options for using Oracle APEX to share access to your ADB with your learners: 
+1. Create multiple unique workspaces within your workspace, one for each learner. 
+• Easier to administer since each learner will have their own copy of tables and objects in 
+their own workspace. 
+2. Create multiple user accounts, one for each learner, within your workspace. 
+• All learner will share the same workspace with you so tables could become 
+compromised. 
+• You can create multiple versions of tables, one for each learner, for DML purposes. 
+Important: There is a Maximum of 20 simultaneous database sessions limit for Always Free and 1 
+OCPU per Autonomous Database instance. For example, if you are creating more than 20 user 
+accounts per ADB Instance, you have more than 20 simultaneous users and/or many concurrent 
+database client connection and can exceed these limits, thus resulting in errors.  
+To avoid such errors, it is advised to limit your users to 20 simultaneous sessions or obtain more 
+resources for your Autonomous Database by upgrading to paid service. 
+For more information on possible resource restrictions on your Always Free Autonomous Database, 
+please see Always Free Oracle APEX Application Development
+.   
+
+=== PÁGINA 2 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+2 
+Instructions for Creating Multiple Workspaces  
+1. From your Oracle Autonomous Database dashboard, select Database actions, View all  
+database actions. 
+  
+ 
+2. Select APEX under the Development section. 
+ 
+ 
+ 
+
+
+=== PÁGINA 3 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+3 
+3. Select the Administration Services option under the Sign In button.
+  
+ 
+4. Enter the Administrator password that you submitted during the creation of the database 
+and click the Sign In To Administration button. 
+ 
+ 
+
+
+=== PÁGINA 4 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+4 
+5. From the Administration Services page select the Manage Workspaces option.
+ 
+ 
+6. From the Workspace Actions section, select Create Workspace. 
+ 
+ 
+7. Select New Schema from the Create Workspace options.  This will create a unique 
+workspace for each learner so they can work separately from each other.
+  
+ 
+ 
+ 
+
+
+=== PÁGINA 5 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+5 
+8. It is recommended to add the same details for the Workspace Name and Workspace 
+Username as the learner’s member hub login, as it will make it easier for the learner to 
+remember.  The password provided must conform to the Oracle Password Complexity Rules, 
+therefore it is easier to keep all the initial passwords the same.  These are the credentials that 
+the learner will use to login to APEX.  Click Create Workspace to confirm the details. 
+ 
+ 
+9. A green banner will be displayed confirming the creation of the workspace. 
+ 
+ 
+10.  Repeat steps 5-8 for each learner that requires a workspace. 
+ 
+
+
+=== PÁGINA 6 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+6 
+11.  To view the created workspaces, select the Manage Developers and Users option from the 
+Workspace Actions section.  You will see a list of created workspace users. 
+ 
+ 
+12.  To reset a Workspace password, click the User information on the list.  Make the changes 
+required and then click the Apply Changes button. 
+ 
+ 
+
+
+=== PÁGINA 7 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+7 
+13.  When all the Workspaces have been added, click Sign out in the admin information section 
+at the top right of the screen. 
+ 
+ 
+14.  Return to Sign In Page by clicking the green button.
+ 
+ 
+15.  Copy the URL of the Sign In Page from the address bar at the top of the screen.
+ 
+The URL from this example begin with https://unmwk3l6db3plym-t28gkmr8mfondpqy... 
+
+
+=== PÁGINA 8 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+8 
+16.  Provide your URL to the learner.  This is how they will access their database workspace using 
+the credentials you created for them. 
+ 
+17.  Once the learners have logged in, they will have access to their own unique empty 
+workspace which can be used to complete their SQL tasks. 
+ 
+18.  As an alternative to the URL, if your Operating System or Web Browser allows, you can 
+generate a QR code that will take them to the sign in screen.   
+The step process to create a QR code is as follows: 
+a. Right click on the Sign In page and select Create QR code for this page.
+ 
+ 
+b. Do not change the provided URL and click the Download button.
+ 
+ 
+c. You can now share the QR code with your learners to get them to the Sign In page. 
+ 
+19.  You can add, delete or amend any of the workspace details by going through the 
+Administration login option at sign in. 
+
+
+=== PÁGINA 9 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+9 
+Instructions for Creating Multiple User Accounts 
+1. Logon to APEX and select Manage Users and Groups from the Administration drop down.
+  
+ 
+2. Click Create User. 
+ 
+ 
+
+
+=== PÁGINA 10 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+10 
+3. Enter a Username and Email Address.  Turn on (slide to green) the User is a developer.  
+Enter and confirm your Password. 
+ 
+ 
+
+
+=== PÁGINA 11 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+11 
+4. The new account now appears in the list of Users.
+  
+ 
+5. When all the Workspaces have been added, click the Sign out option of the admin 
+information section at the top right of the screen. 
+ 
+ 
+6. Return to Sign In Page by clicking the green button.
+ 
+ 
+
+
+=== PÁGINA 12 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+12 
+7. Copy the URL of the Sign In Page from the address bar at the top of the screen.
+ 
+The URL from this example begin with https://unmwk3l6db3plym-t28gkmr8mfondpqy... 
+ 
+8. Provide this URL to the learners as this is how they will access their database workspace 
+using the credentials you created for them. 
+ 
+9. The learner can now use this link to the Autonomous Database APEX instance and sign in to 
+your workspace using the username and password created by you.   
+Note: The Workspace will belong to you, the instructor.  The Username will be the one 
+created for your learner. 
+ 
+10.  The learner is now logged into your Autonomous Database Instance and has access to tables 
+and objects you have established but is not able to see history or saved queries.
+ 
+Note: The learner account will be able to execute DML, which will modify your schema tables! 
+
+
+=== PÁGINA 13 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+13 
+  
+ 
+11.  To execute DML queries, learner should create their own copy of the table. 
+For example: 
+ 
+ 
+12.  Once the learner have logged in, they will have access to their own unique empty workspace 
+which can be used to complete their SQL tasks. 
+

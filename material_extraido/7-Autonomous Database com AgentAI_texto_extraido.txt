@@ -1,0 +1,442 @@
+=== PÁGINA 1 ===
+Rock New Ventures: 
+Oportunidades no 
+ecossistema de inovação
+
+
+=== PÁGINA 2 ===
+Quem  é a Oracle Hoje
+Oracle Database
+O mais confiável banco de dados 
+empresarial do mercado, com 
+capacidades avançadas de 
+desempenho e segurança.
+Oracle Cloud Infrastructure 
+(OCI)
+Plataforma cloud projetada para 
+workloads críticos com segurança e 
+performance empresarial.
+Aplicações  Empresariais
+Suíte completa de soluções para 
+ERP, HCM, CRM e outras 
+necessidades corporativas.
+Foco: Cargas de trabalho de missão crítica com segurança e desempenho superior
+Diferencial: Presença global e parcerias multicloud (Oracle Database@Azure - Oracle Database@Google - Oracle Database@AWS)
+
+=== PÁGINA 3 ===
+Por Que Isso Importa  Para Você
+Dado s são o combustível do mund o moderno:
+• Movimentam aplicativos, pagamentos, saúde e educação
+• Não podem parar, precisam de alta disponibilidade
+• O banco de dados é o "coração invisível" dos sistemas
+Carreiras em alta: Banco de Dado s + Cloud + IA
+Aprender banco de dados é aprender a sustentar aplicações do mundo real!
+
+=== PÁGINA 4 ===
+Oracle - Banco  de Dados e 
+IA: Por Que Isso Importa 
+Para Você na FIAP
+Entenda a evolução da Oracle, o papel do Oracle Database, a integração da 
+IA e como você pode começar hoje a construir sua carreira nesse eco- 
+sistema.
+Da era do SQL à revolução da Inteligência Artificial dentro do banco de 
+dados: uma jornada de transformação tecnológica.
+
+=== PÁGINA 5 ===
+Evolução do Oracle Database: Marcos  Técnicos
+11979: Oracle V2
+Primeiro SGBD SQL comercial
+2 Oracle 6/7/8/8i/9i
+Bloqueio por linha, PL/SQL, recursos para internet, Real Application Clusters (RAC)
+310g/11g
+Computing grid, automação de tuning e diagnóstico
+4 12c
+Arquitetura multitenant (CDB/PDB)
+518c/19c
+Base do Autonomous Database
+6 21c
+Inovações como blockchain tables
+723ai
+JSON Relational Duality, AI Vector Search e Select AI
+Do relacional ao banco convergente e à IA embarcada no 23ai: uma evolução constante.
+
+=== PÁGINA 6 ===
+OCI: O Palco para Apps e Dados Críticos
+Serviços Principais
+• Compute (VM/Bare Metal)
+• Storage & Networking
+• OKE (Kubernetes)
+• Functions
+• Observability
+• Segurança (IAM, Vault, WAF)
+Serviços de Dados
+• Autonomous Database
+• Exadata Cloud Service
+• MySQL HeatWave
+• NoSQL Database
+• Oracle Lakehouse
+Multicloud
+• Oracle Database@Azure
+• Oracle Database@Google
+• Oracle Database@AWS
+• OCI Interconnect 
+Azure/GCP/AWS
+Uma nuvem pensada desde o início para rodar bancos de dados e aplicações de IA com governança e segurança empresarial.
+
+=== PÁGINA 7 ===
+IA dentro  do Oracle Database 
+(26ai)
+AI Vector Search
+Busca semântica e Retrieval 
+Augmented Generation (RAG) 
+diretamente no banco de dados, 
+sem necessidade de ferramentas 
+externas
+JSON Relational Duality
+Combina a flexibilidade do NoSQL 
+com a robustez relacional em uma 
+única tabela, facilitando o 
+armazenamento de dados para IA
+Automatizações  do Autonomous
+Patching automático, auto-tuning e recursos de segurança adaptativa para
+reduzir a sobrecarga operacional
+Princípio: Levar a IA aos dados, não mover dados para a IA.
+
+=== PÁGINA 8 ===
+IA no OCI
+OCI Generative  AI
+Modelos prontos acessíveis via API, com integração simplificada aos dados
+corporativos
+OCI Data  Science
+Plataforma para treinamento e implantação de modelos customizados
+Arquiteturas  RAG
+Implementações com baixa latência e segurança de ponta a ponta
+Do modelo ao aplicativo, sem perder controle dos dados sensíveis
+
+=== PÁGINA 9 ===
+Exemplo  de Arquitetura:  FAQ Inteligente do Curso
+Segurança
+Modelo GenerativoPesquisa AIEmbeddingsIngestão
+Um projeto de curta duração que pode se transformar em um excelente item para seu portfólio de estágio ou primeiro emprego.
+
+=== PÁGINA 10 ===
+Benefícios Práticos  para Empresas
+Menos Atrito
+Latência significativamente menor, 
+governança e segurança aplicadas 
+diretamente no local onde os dados 
+residem
+Custos  Otimizados
+Redução drástica na movimentação de 
+dados entre sistemas, otimizando o uso 
+de recursos computacionais e bandwidth
+Produtividade
+Automação de tarefas operacionais 
+permitindo que as equipes foquem no 
+desenvolvimento de aplicações e na 
+geração de valor
+Uma IA útil, segura e operável no dia a dia empresarial, sem necessidade de equipes especializadas apenas em infraestrutura.
+
+=== PÁGINA 11 ===
+Por Que Você Deve Começar  a Aprender Oracle
+Agora
+Empregabilidade
+A combinação de conhecimentos em DB + Cloud + IA é uma
+das trilhas mais valorizadas no mercado de trabalho atual
+Conhecimento  Transferível
+SQL/PLSQL e modelagem de dados são habilidades que 
+servem para qualquer stack tecnológico
+Ecossistema  Acessível
+Free Tier com Autonomous Database, APEX para
+desenvolvimento rápido de protótipos sem custo
+Certificações  Reconhecidas
+Certificações Oracle e projetos práticos ampliam 
+significativamente suas chances de conquistar estágios e 
+vagas de trainee
+Dominar dados abre portas em praticamente qualquer área da tecnologia!
+
+=== PÁGINA 12 ===
+Como  Começar  Hoje (Guia Rápido)
+01
+Crie uma  conta  no Oracle  Cloud Free Tier
+Acesse oracle.com/cloud/free e registre-se usando seu e-mail 
+da FIAP
+02
+Provisione um  Autonomous  Database  Always 
+Free
+Configure seu primeiro banco de dados autônomo sem custos e 
+sem cartão de crédito
+03
+Pratique  SQL e crie seu primeiro  app
+Use o LiveSQL (livesql.oracle.com) para praticar e o APEX 
+(apex.oracle.com) para criar aplicações web de forma visual
+04
+Evolua para JSON e vetores
+Experimente recursos do 23ai como JSON Relational Duality e 
+AI Vector Search, construindo seu FAQ inteligente
+Em apenas uma semana, você já pode ter um mini-aplicativo funcionando em seu portfólio!
+
+=== PÁGINA 13 ===
+Recursos de Aprendizado
+Oracle Learning Explorer
+Cursos gratuitos com certificados de conclusão:
+education.oracle.com/learning-explorer
+Documentação  Oficial
+Guias detalhados e tutoriais: docs.oracle.com
+Oracle Developer Community
+Fóruns, blogs e exemplos práticos: developer.oracle.com
+Oracle DevLive
+Webinars e demonstrações técnicas:
+developer.oracle.com/devlive
+
+=== PÁGINA 14 ===
+Fechamento
+Dados são o centro  de tudo
+A Oracle une confiabilidade tradicional com inovação prática em IA
+Comece hoje seu percurso nesse ecossistema e prepare-se para as oportunidades do mercado
+Dúvidas?
+Estamos à disposição para ajudar em sua jornada de aprendizado!
+
+=== PÁGINA 15 ===
+https://www.oracle.com/cloud/free/
+
+
+=== PÁGINA 16 ===
+O que é o AI Agent Plataform?
+A Oracle Cloud Infrastructure (OCI) AI Agent Platform fornece uma solução nativa da 
+nuvem totalmente gerenciada que permite que você crie, implemente e gerencie 
+agentes de IA. 
+Essa plataforma permite que você crie um agente de Inteligência Artificial com foco 
+nos seus dados internos, o que garante privacidade de dados e um agente de IA com 
+dados prioridarios e sem longos processos de treinamento específico. 
+16
+
+=== PÁGINA 17 ===
+1. Criando Bucket
+O Bucket é o repositório onde você irá armazenar seus arquivos e utilizar 
+como a base de conhecimento para seu agent.
+•Procure por Storage > Object Storage > Bucket
+
+
+=== PÁGINA 18 ===
+Criando Bucket /Upload Objects
+
+
+=== PÁGINA 19 ===
+• A knowledge base ou base de conhecimento, é 
+onde ficará todos os seus arquivos, ela servirá
+como repositório de dados para o seu agent 
+acessar.
+• Porcure por Analytics & AI > Generative AI 
+Agent > Knowledge Bases
+Criando Knowledge Base
+
+=== PÁGINA 20 ===
+Os tipos de arquivos aceitos são PDF, TXT, HTML, JSON, 
+MD
+preencha um nome e descrição para o seu data source.
+Perceba que na imagem acima você possue duas select 
+box (essa caixinha com icone azul), são as opções abaixo:
+Enable multi-modal parsing: possibilita Quando você
+ativa essa opção, o sistema passa a ler e entender
+imagens, como gráficos, tabelas, diagramas e outros 
+elementos visuais dentro dos documentos que você
+enviar. 
+Isso permite que o agente responda usando informações
+que estão não só no texto, mas também nas imagens.
+Select all in bucket: marque essa opção para selecionar
+todos os arquivos no seu bucket
+pronto, agora clique em create, e na outra pagina create
+Sua knowledge base está feita! vamos criar o seu
+agent!
+Criando Knowledge Base
+
+=== PÁGINA 21 ===
+Criando Agent AI
+O Agent é um serviço que permite criar assistentes inteligentes que respondem perguntas, executam ações e usam seus próprios
+dados (documentos, bases internas, APIs e outros.) Para criar o seu agent siga os passos abaixo.
+•Procure por Analytics & AI > Generative AI Agent 
+
+
+=== PÁGINA 22 ===
+Criando Agent AI
+Preencher os campos: Name, Description, Welcome message, Routing 
+Instructions.
+Name: Nome do seu agente de IA.
+Description: Descrição básico do objetivo do seu agent.
+Welcome message – opcional: Mensagem que o agente exibirá
+automaticamente quando alguém iniciar uma conversa com ele.
+Exemplos:
+• Olá! Sou seu assistente virtual. Como posso ajudar hoje?
+• Oi, eu sou o assistente AI. Posso te ajudar com dúvidas técnicas ou gerais.
+• Olá usuário! Estou aqui para responder perguntas e fornecer suporte.
+Routing instructions (Instruções de roteamento) – opcional
+Aqui você orienta o agente como deve se comportar, como deve priorizar
+ferramentas, quando deve usar o RAG, quando gerar respostas. É como um 
+prompt estruturado.
+Exemplos do que pode ser escrito no campo Routing Instructions:
+
+
+=== PÁGINA 23 ===
+Criando Agent AI
+
+
+=== PÁGINA 24 ===
+Criando Agent AI
+
+
+=== PÁGINA 25 ===
+Criando Agent AI 0 Adicione a ferramenta que deseja utilizar
+RAG:
+Descrição: Ferramenta que permite ao agente buscar informações em uma
+base de conhecimento antes de gerar respostas. Ela combina recuperação de 
+documentos com geração de texto para fornecer respostas mais precisas, 
+atualizadas e alinhadas ao conteúdo real da organização.
+SQL:
+Descrição: Converte perguntas em linguagem natural em consultas SQL. 
+Permite que o agente acesse e consulte bancos de dados de forma automática, 
+transformando as intenções do usuário em comandos SQL válidos e retornando
+os resultados da consulta.
+Custom tool:
+Descrição: Ferramenta personalizada que permite integrar o agente com APIs 
+externas ou funções específicas. Pode ser configurada para executar chamadas
+de API, funções serverless ou ações personalizadas definidas pelo
+desenvolvedor.
+Agent tool:
+Descrição: Permite conectar outro agente OCI como uma ferramenta do 
+agente atual. Assim, o agente pode delegar tarefas, fazer consultas ou utilizar
+capacidades especializadas de outro agente configurado previamente.
+
+=== PÁGINA 26 ===
+Criando Agent AI - Adicione a ferramenta que deseja utilizar
+Nesse tutorial vamos utilizar a ferramenta de RAG para perguntar sobre os
+dados no Object Storage
+Ao selecionar o RAG, você precisará inserir algumas informações:
+•Name: Nome do RAG
+•Description: Uma descrição clara do que essa configuração RAG faz. Ela é 
+obrigatória, pois o OCI usa esse texto para rotear consultas para o agente
+certo.
+•Custom Instructions: Instruções extras sobre como o agente deve
+responder.Define o tom, estilo e comportamento do agente.
+meu exemplo de Description (required for routing)
+“Ao responder qualquer pergunta, priorize sempre as informações
+encontradas na base interna e nos documentos armazenados no Object 
+Storage. Inclua referências claras indicando de qual documento ou fonte
+interna os dados foram extraídos. Caso a informação solicitada não esteja
+disponível internamente, você pode buscar na internet. Quando utilizar
+dados obtidos online, deixe isso explícito na resposta, informando que a 
+informação foi capturada de pesquisa externa"
+meu exemplo de Custom Instroctions
+"Você é uma ferramenta para pesquisa, responda de form simples e com 
+referências"
+
+
+=== PÁGINA 27 ===
+Criando Agent AI - Setup Agent Endpoint
+É a etapa onde você cria o endpoint 
+público/privado que permite que sistemas, 
+aplicações ou usuários se conectem ao seu
+agente e façam chamadas para ele, e aqui
+que você determina os serviços de 
+segurança e moderação do seu agent.
+Essas configurações podem ser alteradas
+posteriormente, porém, é interessante
+validar o nível de assertividade das suas
+respostas.
+
+
+=== PÁGINA 28 ===
+Criando Agent AI - Setup Agent Endpoint
+Essas configurações podem ser alteradas posteriormente, porém, é interessante validar o nível de assertividade das suas
+respostas.
+Automatically create an endpoint for this agent: cria o enpoint de 
+forma automática, é o que permite você acessar o seu agent tanto 
+na console, quanto por api.
+Enable human in the loop: Permite que um humano revise 
+respostas através de perguntras feitas ao usuário antes de enviá-
+las. Quando desativado, o agente responde automaticamente.
+
+=== PÁGINA 29 ===
+Criando Agent AI - Setup Agent Endpoint
+Essas configurações podem ser alteradas posteriormente, porém, é interessante validar o nível de assertividade das suas
+respostas.
+Guardrails (Proteções)
+Configura regras de segurança para moderar conteúdo, 
+evitar abusos e proteger informações sensíveis.
+Content Moderation
+Input (Entrada do usuário): Define como tratar mensagens
+que o usuário envia:
+• Disable → Não filtra nada.
+• Block → Bloqueia conteúdo tóxico/violento.
+• Inform → Não bloqueia, apenas avisa se detectar
+problema.
+Output (Resposta do agente): Define como tratar a 
+resposta gerada pelo agente:
+• Disable → Não remove conteúdo sensível da resposta.
+• Block → Remove conteúdo tóxico/violento antes de 
+responder.
+• Inform → Responde, mas avisa se houver conteúdo
+inadequado.
+
+=== PÁGINA 30 ===
+Criando Agent AI - Setup Agent Endpoint
+Essas configurações podem ser alteradas posteriormente, porém, é interessante validar o nível de assertividade das suas
+respostas.
+Prompt Injection (PI) Protection: Protege o agente contra 
+tentativas de manipular seu comportamento usando prompts 
+maliciosos.
+Opções:
+• Disable Permite qualquer entrada, sem proteção.
+• Block (recomendado) Bloqueia entradas consideradas
+maliciosas.
+• Inform Aceita a entrada, mas avisa quando ela parece
+maliciosa.
+Personally Identifiable Information (PII) Protection: Protege 
+dados pessoais sensíveis, removendo-os ou alertando quando
+aparecem.
+Input (o que o usuário envia):
+• Disable Não remove dados pessoais da entrada.
+• Block Remove dados pessoais enviados pelo usuário.
+• Inform Não remove, mas alerta quando há PII na entrada.
+Output (o que o agente responde):
+• Disable Permite respostas contendo dados pessoais.
+• Block (recomendado) Remove dados pessoais da resposta
+gerada.
+• Inform Permite, mas alerta se houver PII na resposta.
+
+
+=== PÁGINA 31 ===
+Criando Agent AI - Setup Agent Endpoint
+Enable Trace: permite ter uma log do que foi falado anteriomente.
+Enable Citation: permite citar o nome do documento e pagina
+diretamente, como esta na base.
+Enable Multi-language: permite interagir em multiplos idiomas.
+Uma vez selecionado suas opções de segurança, basta clicar em
+next.
+A imagem abaixo representa um resumo das configurações do seu
+agent.
+
+
+=== PÁGINA 32 ===
+Como utilizar a agent
+Agora basta você clicar no endpoint abaixo e ele te 
+leverá para onde estão as interações agent.
+
+
+=== PÁGINA 33 ===
+Usando o chat !
+A foto abaixo mostra o "chat" que você pode fazer perguntas sobre seus
+documentos.
+Olha que sensacional! Nessa pergunta ele traz uma resposata completa do 
+serviços de AI com explicação e citação.
+
+
+=== PÁGINA 34 ===
+Usando o chat !
+Olha que sensacional! Nessa pergunta ele traz uma resposata completa do serviços de AI com explicação e citação.
+
+
+=== PÁGINA 35 ===
+Usando o chat !
+Olha que sensacional! Nessa pergunta ele traz uma resposata completa do serviços de AI com explicação e citação.
+

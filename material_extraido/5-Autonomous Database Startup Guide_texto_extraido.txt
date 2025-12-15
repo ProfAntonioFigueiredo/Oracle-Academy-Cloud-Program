@@ -1,0 +1,183 @@
+=== PÁGINA 1 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+1 
+Oracle Cloud Autonomous Database Startup Guide: 
+ 
+Creating Autonomous Database: 
+1. Sign in to your Cloud account and you will be presented with your dashboard.  From the 
+Launch resources area select Create an ATP database. 
+ 
+ 
+2. Enter a Display name as well as a Database name.  Add a password to the Administrator 
+Credentials section.  Move the Always Free selector to the right.  Verify the defaults for the 
+remaining fields.  Click Create Autonomous Database. 
+ Display Name: A user-friendly description or other information that helps you easily 
+identify the resource. The display name does not have to be unique, and you can change 
+it whenever you like. Avoid entering confidential information. 
+ 
+  
+
+
+=== PÁGINA 2 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+2 
+ Database Name: The database name must consist of letters and numbers only, starting 
+with a letter. The maximum length is 14 characters. Avoid entering confidential 
+information. 
+ Workload Type:  Select Transaction Processing 
+ Deployment Type: Applies to Autonomous Transaction Processing only.  Select 
+Serverless. 
+ Always Free: Move this selector to the right so that the provisioning workflow shows only 
+the Always Free configuration options. Note that the ECPU count and Storage 
+configuration fields are disabled when provisioning an Always Free Autonomous 
+Database. Your database will have 1 OCPU, 8 GB of memory, and 20 GB of storage. 
+(Note: If failing to select Always Free, your credits will be charged)  
+ 
+ 
+
+
+=== PÁGINA 3 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+3 
+• Administrator Credentials: Set the password for the Autonomous Database Admin user 
+by entering a password that meets the following criteria: 
+1. Between 12 and 30 characters long 
+2. Contains at least one lowercase letter 
+3. Contains at least one uppercase letter 
+4. Contains at least one number 
+5. Does not contain the double quotation mark (") 
+6. Does not contain the string "admin", regardless of casing 
+Use this password when accessing the Autonomous Database service console and when 
+using an SQL client tool.  
+• Network access: Leave as Secure access from everywhere. 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 4 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+4 
+• License Type: When you provision an Always Free Autonomous Database, the license 
+type is set to License included and cannot be adjusted. 
+• Advanced Options – to view click Show/Hide advanced options link 
+• Tags: Optionally, you can apply tags. If you have permissions to create a resource, you 
+also have permissions to apply free-form tags to that resource. To apply a defined tag, 
+you must have permissions to use the tag namespace. For more information about 
+tagging, see the “What can I do with tagging?” link. If you are not sure if you should 
+apply tags, skip this option (you can apply tags later) or ask your administrator. Avoid 
+entering confidential information.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 5 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+5 
+3. It may take several minutes for your database to be provisioned, while this is happening you 
+will see this screen:  
+ 
+ 
+4. When this process is completed, you will now see the state set to “AVAILABLE”.  This means 
+that your database instance is created. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 6 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+6 
+5. You now have a live database server! 
+At any point you can sign in to your Cloud account and return to your database by using the 
+Navigation menu in the top left corner and selecting Oracle Database and Autonomous 
+Transaction Processing.
+ 
+ 
+6. This will return you to your database page where you can select your live database. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 7 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+7 
+Reset password for the Autonomous Database Admin user: 
+1. From your Autonomous Database details screen select More actions > Administrator 
+password: 
+  
+ 
+2. Enter a new password conforming to the stated rules, confirm new password. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 8 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+8 
+Restarting your Autonomous Database if it has stopped due to inactivity: 
+If your Always Free Autonomous Database has no activity for a period of 7 consecutive days, the 
+database service will stop the database automatically. If this happens, you are allowed to restart the 
+database and continue using it. If your Always Free Autonomous Database remains in a stopped 
+state for 3 consecutive months, the resource will be reclaimed by the database service. 
+1. To restart the database, click More actions > Restart. 
+ 
+ 
+2. Confirm that you would like to start the database by clicking Restart in the confirmation 
+window.  
+ 
+ 
+3. You will see a status of “RESTARTING”. 
+ 
+ 
+ 
+
+
+=== PÁGINA 9 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+9 
+4. After a few moments the database status will change to “AVAILABLE”, and you are then free 
+to continue use. 
+ 
+

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Oracle Academy - TDS 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .doc-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-left: 5px solid #F80000;
+        }
+        
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+        
+        .doc-number {
+            background: linear-gradient(135deg, #F80000 0%, #FF6B35 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .doc-content {
+            flex: 1;
+        }
+        
+        .doc-content h3 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.2em;
+        }
+        
+        .doc-folder {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            font-family: monospace;
+        }
+        
+        .doc-arrow {
+            font-size: 2em;
+            color: #F80000;
+            transition: transform 0.3s;
+        }
+        
+        .doc-card:hover .doc-arrow {
+            transform: translateX(5px);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doc-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Material Oracle Academy</h1>
+            <p>Programa TDS 2026 - Guias e Tutoriais</p>
+        </div>
+        
+        <div class="docs-grid">
+            <div class="doc-card" onclick="window.location.href='01-apex-instructor-guide/index.html'">
+                <div class="doc-number">02</div>
+                <div class="doc-content">
+                    <h3>Guia do Instrutor Oracle APEX</h3>
+                    <p class="doc-folder">01-apex-instructor-guide</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='02-apex-creating-app/index.html'">
+                <div class="doc-number">03</div>
+                <div class="doc-content">
+                    <h3>Criando Aplicação Simples no Oracle APEX</h3>
+                    <p class="doc-folder">02-apex-creating-app</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='03-apex-transfer-schema/index.html'">
+                <div class="doc-number">04</div>
+                <div class="doc-content">
+                    <h3>Transferindo Schema, Dados e Aplicações no APEX</h3>
+                    <p class="doc-folder">03-apex-transfer-schema</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='04-apex-sharing-db/index.html'">
+                <div class="doc-number">05</div>
+                <div class="doc-content">
+                    <h3>Compartilhando Autonomous Database com Alunos</h3>
+                    <p class="doc-folder">04-apex-sharing-db</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='05-autonomous-db-startup/index.html'">
+                <div class="doc-number">06</div>
+                <div class="doc-content">
+                    <h3>Guia de Inicialização do Autonomous Database</h3>
+                    <p class="doc-folder">05-autonomous-db-startup</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='06-sql-developer-startup/index.html'">
+                <div class="doc-number">07</div>
+                <div class="doc-content">
+                    <h3>Guia de Inicialização do SQL Developer</h3>
+                    <p class="doc-folder">06-sql-developer-startup</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='07-autonomous-db-agentai/index.html'">
+                <div class="doc-number">08</div>
+                <div class="doc-content">
+                    <h3>Autonomous Database com AgentAI</h3>
+                    <p class="doc-folder">07-autonomous-db-agentai</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='08-oci-lab-1-linux-server/index.html'">
+                <div class="doc-number">09</div>
+                <div class="doc-content">
+                    <h3>OCI Lab 1 - Criar Servidor Oracle Linux</h3>
+                    <p class="doc-folder">08-oci-lab-1-linux-server</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='09-oci-lab-2-gui-java/index.html'">
+                <div class="doc-number">10</div>
+                <div class="doc-content">
+                    <h3>OCI Lab 2 - Instalar GUI Linux e Java IDE</h3>
+                    <p class="doc-folder">09-oci-lab-2-gui-java</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='10-oci-lab-3-ubuntu/index.html'">
+                <div class="doc-number">11</div>
+                <div class="doc-content">
+                    <h3>OCI Lab 3 - Provisionar Servidor Ubuntu Linux</h3>
+                    <p class="doc-folder">10-oci-lab-3-ubuntu</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='11-oci-lab-4-command-line/index.html'">
+                <div class="doc-number">12</div>
+                <div class="doc-content">
+                    <h3>OCI Lab 4 - Linha de Comando Linux</h3>
+                    <p class="doc-folder">11-oci-lab-4-command-line</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+            <div class="doc-card" onclick="window.location.href='12-oci-lab-5-apache-php/index.html'">
+                <div class="doc-number">13</div>
+                <div class="doc-content">
+                    <h3>OCI Lab 5 - Instalar Apache e PHP</h3>
+                    <p class="doc-folder">12-oci-lab-5-apache-php</p>
+                </div>
+                <div class="doc-arrow">→</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

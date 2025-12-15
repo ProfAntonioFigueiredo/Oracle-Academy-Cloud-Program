@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Instrutor Oracle APEX - Oracle Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: #F80000;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: #34495e;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #F80000;
+            border-radius: 4px;
+        }
+        
+        .sidebar-header {
+            background: linear-gradient(135deg, #F80000 0%, #FF6B35 100%);
+            padding: 25px 20px;
+            text-align: center;
+        }
+        
+        .sidebar-header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+        
+        .toc {
+            padding: 20px;
+        }
+        
+        .toc h2 {
+            color: #ecf0f1;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #F80000;
+            padding-bottom: 10px;
+        }
+        
+        .toc-list {
+            list-style: none;
+        }
+        
+        .toc-item {
+            margin: 5px 0;
+        }
+        
+        .toc-item a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            font-size: 0.9em;
+        }
+        
+        .toc-item a:hover {
+            background: #34495e;
+            color: #FF6B35;
+            border-left-color: #FF6B35;
+        }
+        
+        .toc-item a.active {
+            background: #F80000;
+            color: white;
+            border-left-color: #FF6B35;
+        }
+        
+        .toc-page {
+            color: #95a5a6;
+            font-size: 0.85em;
+            float: right;
+        }
+        
+        .content {
+            margin-left: 300px;
+            padding: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .content {
+                margin-left: 0;
+                padding: 20px;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+        
+        .pdf-page {
+            margin-bottom: 50px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #F80000 0%, #FF6B35 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .page-number {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .page-image-container {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .page-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: zoom-in;
+            transition: transform 0.3s;
+        }
+        
+        .page-image:hover {
+            transform: scale(1.02);
+        }
+        
+        .page-text {
+            padding: 20px;
+            background: white;
+        }
+        
+        .page-text h3 {
+            color: #F80000;
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+            border-left: 4px solid #F80000;
+            padding-left: 15px;
+        }
+        
+        .page-text p {
+            margin: 10px 0;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        .step-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .step-box strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .zoom-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            cursor: zoom-out;
+        }
+        
+        .zoom-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .zoom-image {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+        
+        @media print {
+            .toc {
+                position: relative;
+            }
+            .pdf-page {
+                page-break-after: always;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .toc-list {
+                columns: 1;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 Guia Oracle APEX</h1>
+                <p>Oracle Academy</p>
+            </div>
+            <div class="toc">
+                <h2>📑 Índice</h2>
+                <ul class="toc-list">
+                <li class="toc-item">
+                    <a href="#page-2" onclick="setActive(this)">
+                        <span>1. Solicitando Contas Oracle APEX do Oracle Academy Nuvem Program</span>
+                        <span class="toc-page">Pág. 2</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-3" onclick="setActive(this)">
+                        <span>2. Primeira Vez Entrando no Oracle APEX – on Autonomous Database</span>
+                        <span class="toc-page">Pág. 3</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-9" onclick="setActive(this)">
+                        <span>3. Alterando sua Senha do Oracle APEX Nuvem</span>
+                        <span class="toc-page">Pág. 9</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-11" onclick="setActive(this)">
+                        <span>4. Desbloqueando/Bloqueando sua conta Oracle APEX Nuvem</span>
+                        <span class="toc-page">Pág. 11</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-14" onclick="setActive(this)">
+                        <span>5. Visualizando Esquemas de Alunos na Nuvem</span>
+                        <span class="toc-page">Pág. 14</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-18" onclick="setActive(this)">
+                        <span>6. Navegando Objetos de Banco de Dados de Alunos na Nuvem</span>
+                        <span class="toc-page">Pág. 18</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-18" onclick="setActive(this)">
+                        <span>7. Verificando Tarefas de Casa do Repositório de Scripts na Nuvem</span>
+                        <span class="toc-page">Pág. 18</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-19" onclick="setActive(this)">
+                        <span>8. Desabilitar Auto-Commit</span>
+                        <span class="toc-page">Pág. 19</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-23" onclick="setActive(this)">
+                        <span>9. Compartilhando sua Instância de Autonomous Database com Alunos</span>
+                        <span class="toc-page">Pág. 23</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-24" onclick="setActive(this)">
+                        <span>1. Requesting Oracle Academy APEX accounts</span>
+                        <span class="toc-page">Pág. 24</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-27" onclick="setActive(this)">
+                        <span>2. Logging in para Oracle Academy APEX</span>
+                        <span class="toc-page">Pág. 27</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-28" onclick="setActive(this)">
+                        <span>3. Changing your Oracle Academy APEX Senha</span>
+                        <span class="toc-page">Pág. 28</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-32" onclick="setActive(this)">
+                        <span>5. Viewing Aluno Schemas on Oracle Academy APEX</span>
+                        <span class="toc-page">Pág. 32</span>
+                    </a>
+                </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+        
+        <div class="content">
+            <div class="pdf-page" id="page-1">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 1</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_001.png" alt="Página 1" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-2">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 2</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_002.png" alt="Página 2" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-3">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 3</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_003.png" alt="Página 3" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-4">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 4</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_004.png" alt="Página 4" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-5">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 5</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_005.png" alt="Página 5" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-6">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 6</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_006.png" alt="Página 6" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-7">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 7</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_007.png" alt="Página 7" class="page-image" onclick="zoomImage(this)" />
+                </div>
+            </div>
+            </div>
+            <div class="pdf-page" id="page-8">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 8</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_008.png" alt="Página 8" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-9">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 9</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_009.png" alt="Página 9" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-10">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 10</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_010.png" alt="Página 10" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-11">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 11</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_011.png" alt="Página 11" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-12">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 12</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_012.png" alt="Página 12" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-13">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 13</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_013.png" alt="Página 13" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-14">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 14</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_014.png" alt="Página 14" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-15">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 15</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_015.png" alt="Página 15" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            </div>
+            <div class="pdf-page" id="page-16">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 16</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_016.png" alt="Página 16" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-17">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 17</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_017.png" alt="Página 17" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-18">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 18</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_018.png" alt="Página 18" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-19">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 19</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_019.png" alt="Página 19" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-20">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 20</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_020.png" alt="Página 20" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-21">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 21</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_021.png" alt="Página 21" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-22">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 22</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_022.png" alt="Página 22" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-23">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 23</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_023.png" alt="Página 23" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-24">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 24</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_024.png" alt="Página 24" class="page-image" onclick="zoomImage(this)" />
+                </div>
+            </div>
+            <div class="pdf-page" id="page-25">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 25</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_025.png" alt="Página 25" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-26">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 26</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_026.png" alt="Página 26" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-27">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 27</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_027.png" alt="Página 27" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-28">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 28</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_028.png" alt="Página 28" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-29">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 29</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_029.png" alt="Página 29" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-30">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 30</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_030.png" alt="Página 30" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-31">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 31</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_031.png" alt="Página 31" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-32">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 32</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_032.png" alt="Página 32" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-33">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 33</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_033.png" alt="Página 33" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            </div>
+            <div class="pdf-page" id="page-34">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 34</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_034.png" alt="Página 34" class="page-image" onclick="zoomImage(this)" />
+                </div>
+            </div>
+            </div>
+            <div class="pdf-page" id="page-35">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 35</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_035.png" alt="Página 35" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-36">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 36</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_036.png" alt="Página 36" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-37">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 37</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_037.png" alt="Página 37" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+            <div class="pdf-page" id="page-38">
+                <div class="page-header">
+                    <span class="page-number">📄 Página 38</span>
+                </div>
+                <div class="page-image-container">
+                    <img src="images/page_038.png" alt="Página 38" class="page-image" onclick="zoomImage(this)" />
+                </div>
+                </div>
+        </div>
+    </div>
+    
+    <div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+        <img src="" alt="Imagem ampliada" class="zoom-image" id="zoomImage" />
+    </div>
+    
+    <script>
+        function zoomImage(img) {
+            const overlay = document.getElementById('zoomOverlay');
+            const zoomImg = document.getElementById('zoomImage');
+            zoomImg.src = img.src;
+            overlay.classList.add('active');
+        }
+        
+        function closeZoom() {
+            document.getElementById('zoomOverlay').classList.remove('active');
+        }
+        
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+        
+        function setActive(element) {
+            // Remove active de todos os links
+            document.querySelectorAll('.toc-item a').forEach(link => {
+                link.classList.remove('active');
+            });
+            // Adiciona active ao link clicado
+            element.classList.add('active');
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Atualiza link ativo após scroll
+                    setTimeout(() => setActive(this), 100);
+                }
+            });
+        });
+        
+        // Atualiza link ativo ao fazer scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.pdf-page');
+            const tocLinks = document.querySelectorAll('.toc-item a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Fecha menu ao clicar fora (mobile)
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const isClickInsideSidebar = sidebar.contains(event.target);
+            const isClickOnToggle = menuToggle && menuToggle.contains(event.target);
+            
+            if (!isClickInsideSidebar && !isClickOnToggle && window.innerWidth <= 768) {
+                sidebar.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

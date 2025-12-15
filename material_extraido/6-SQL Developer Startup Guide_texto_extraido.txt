@@ -1,0 +1,176 @@
+=== PÁGINA 1 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+1 
+SQL Developer Startup Guide 
+Connecting to an Autonomous Database 
+ 
+Using Local Download of SQL Developer 
+You can use any tool that you want to connect to your live database server. 
+We are going to download SQL Developer with JDK 8 included. 
+https://www.oracle.com/technetwork/developer-tools/sql-developer/downloads/index.html  
+Once installed we will configure SQL Developer to connect to our instance. 
+1. Sign in to your Oracle Cloud Account. 
+Click the Navigation Menu (top left) and select Oracle Database, then Autonomous 
+Transaction Processing. 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+
+
+=== PÁGINA 2 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+2 
+2. Click <Your Database> from the list.
+ 
+ 
+3. Click the Database Connection button. 
+ 
+ 
+4. This will bring up our database connection information.
+ 
+ 
+
+
+=== PÁGINA 3 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+3 
+5. Under the section Download client credentials (Wallet), click Download wallet to save your 
+wallet file.  
+ 
+ 
+6. You will have to give the wallet a password before the download will be allowed.  Click the 
+Download button and save your wallet to your local machine.
+ 
+ 
+ 
+
+
+=== PÁGINA 4 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+4 
+7. Save the wallet file to your local machine.
+  
+ 
+8. Launch SQL Developer.
+ 
+ 
+
+
+=== PÁGINA 5 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+5 
+9. Click the green Add icon.  This will load the new connection screen.
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 6 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+6 
+10.  Enter the following details in the Connection screen and click Connect. 
+Name < Name of your live DB > 
+Username admin 
+Password password you gave your database 
+Connection Type Cloud Wallet  (Cloud PDB) 
+Configuration File Browse and select the wallet file you downloaded 
+previously 
+Service You will default to high, but can select any of these options 
+to connect to your DB 
+ 
+ 
+ 
+11.  You should see a live window to your database server.
+ 
+  
+
+
+=== PÁGINA 7 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+7 
+12.  Enter the following code: 
+select * from dual 
+Click the green Run icon to execute the statement.
+ 
+ 
+13.  Once you have connected to your DB you can edit, create and delete tables from the visual 
+editor under your database connection name.
+ 
+
+
+=== PÁGINA 8 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+8 
+14.  You can now run a script to create tables and load data!
+ 
+ 
+Using SQL Developer Web 
+Oracle SQL Developer Web provides a browser-based integrated development environment and 
+administration interface for Oracle Autonomous Database.  It provides a subset of the features 
+available in the desktop product. 
+1. Follow instructions above for steps 1 and 2 to connect to your Autonomous Database 
+instance. 
+ 
+2. Click Database Actions > SQL.
+ 
+ 
+
+
+=== PÁGINA 9 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+9 
+3. Sign in with Username admin and your admin password established when first creating your 
+Autonomous Database. 
+Note: if you need to reset your admin password, see the Autonomous Database Startup 
+Guide. 
+ 
+ 
+4. You are now in SQL Web Developer!  Enter the following code: 
+select * from dual 
+Click the green Run icon to execute the statement. 
+ 
+ 
+
+
+=== PÁGINA 10 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+10 
+5. You can now run a script to create tables and load data!
+ 
+ 
+Note: There is an option available if you are not able to (or choose not to) request learner 
+Cloud accounts allowing you to share your Autonomous Database Instance with your 
+learners. 
+Please refer to the Sharing an Autonomous Database Instance with Learners guides in the 
+Getting Started with Oracle Academy Cloud Program learning path. 
+ 
+ 
+ 
+

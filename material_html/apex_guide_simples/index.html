@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia do Instrutor Oracle APEX - Oracle Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+        
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: #F80000;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 300px;
+            height: 100vh;
+            background: #2c3e50;
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: #34495e;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #F80000;
+            border-radius: 4px;
+        }
+        
+        .sidebar-header {
+            background: linear-gradient(135deg, #F80000 0%, #FF6B35 100%);
+            padding: 25px 20px;
+            text-align: center;
+        }
+        
+        .sidebar-header h1 {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+        
+        .toc {
+            padding: 20px;
+        }
+        
+        .toc h2 {
+            color: #ecf0f1;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #F80000;
+            padding-bottom: 10px;
+        }
+        
+        .toc-list {
+            list-style: none;
+        }
+        
+        .toc-item {
+            margin: 5px 0;
+        }
+        
+        .toc-item a {
+            color: #ecf0f1;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            font-size: 0.9em;
+        }
+        
+        .toc-item a:hover {
+            background: #34495e;
+            color: #FF6B35;
+            border-left-color: #FF6B35;
+        }
+        
+        .toc-item a.active {
+            background: #F80000;
+            color: white;
+            border-left-color: #FF6B35;
+        }
+        
+        .toc-page {
+            color: #95a5a6;
+            font-size: 0.85em;
+            float: right;
+        }
+        
+        .main-container {
+            margin-left: 300px;
+            padding: 20px;
+        }
+        
+        .page-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .page-image-section {
+            flex: 1;
+            padding: 20px;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        
+        .page-image-section h3 {
+            color: #F80000;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .page-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: zoom-in;
+        }
+        
+        .translation-panel {
+            flex: 1;
+            padding: 20px;
+            background: white;
+            border-left: 3px solid #F80000;
+        }
+        
+        .translation-panel h4 {
+            color: #F80000;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            border-bottom: 2px solid #F80000;
+            padding-bottom: 10px;
+        }
+        
+        .translation-content {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .translation-content p {
+            margin: 10px 0;
+            text-align: justify;
+        }
+        
+        .translate-button {
+            background: linear-gradient(135deg, #F80000 0%, #FF6B35 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 15px 0;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .translate-button:hover {
+            transform: scale(1.02);
+        }
+        
+        .translate-button:active {
+            transform: scale(0.98);
+        }
+        
+        .translation-note {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        
+        .translation-note strong {
+            color: #1976D2;
+        }
+        
+        .translation-content .step {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .translation-content .step strong {
+            color: #856404;
+        }
+        
+        .translation-content .note {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .translation-content .note strong {
+            color: #0c5460;
+        }
+        
+        .zoom-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            cursor: zoom-out;
+        }
+        
+        .zoom-overlay.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .zoom-image {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+        }
+        
+        .info-banner {
+            background: linear-gradient(135deg, #F80000 0%, #FF6B35 100%);
+            color: white;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .info-banner p {
+            margin: 5px 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .page-container {
+                flex-direction: column;
+            }
+            
+            .translation-panel {
+                border-left: none;
+                border-top: 3px solid #F80000;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s;
+            }
+            
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            
+            .main-container {
+                margin-left: 0;
+                padding: 10px;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+    
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>📚 Guia Oracle APEX</h1>
+            <p>Oracle Academy</p>
+        </div>
+        <div class="toc">
+            <h2>📑 Índice</h2>
+            <ul class="toc-list">
+                <li class="toc-item">
+                    <a href="#page-2" onclick="setActive(this)">
+                        <span>1. Requesting Oracle Academy Cloud Program Oracle APEX accounts</span>
+                        <span class="toc-page">Pág. 2</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-3" onclick="setActive(this)">
+                        <span>2. First Time Logging in to Oracle APEX – on an Autonomous Database</span>
+                        <span class="toc-page">Pág. 3</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-9" onclick="setActive(this)">
+                        <span>3. Changing your Oracle APEX Cloud Password</span>
+                        <span class="toc-page">Pág. 9</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-11" onclick="setActive(this)">
+                        <span>4. Unlocking/Locking your Oracle APEX Cloud Account</span>
+                        <span class="toc-page">Pág. 11</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-14" onclick="setActive(this)">
+                        <span>5. Viewing Learner Schemas on Cloud</span>
+                        <span class="toc-page">Pág. 14</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-18" onclick="setActive(this)">
+                        <span>6. Browsing Learner Database Objects on Cloud</span>
+                        <span class="toc-page">Pág. 18</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-18" onclick="setActive(this)">
+                        <span>7. Checking Homework Assignments from the Script Repository on Cloud</span>
+                        <span class="toc-page">Pág. 18</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-19" onclick="setActive(this)">
+                        <span>8. Disable Auto-Commit</span>
+                        <span class="toc-page">Pág. 19</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-23" onclick="setActive(this)">
+                        <span>9. Sharing your Autonomous Database Instance with Learners</span>
+                        <span class="toc-page">Pág. 23</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-24" onclick="setActive(this)">
+                        <span>1. Requesting Oracle Academy APEX accounts</span>
+                        <span class="toc-page">Pág. 24</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-27" onclick="setActive(this)">
+                        <span>2. Logging in to Oracle Academy APEX</span>
+                        <span class="toc-page">Pág. 27</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-28" onclick="setActive(this)">
+                        <span>3. Changing your Oracle Academy APEX Password</span>
+                        <span class="toc-page">Pág. 28</span>
+                    </a>
+                </li>
+                <li class="toc-item">
+                    <a href="#page-32" onclick="setActive(this)">
+                        <span>5. Viewing Learner Schemas on Oracle Academy APEX</span>
+                        <span class="toc-page">Pág. 32</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <div class="info-banner">
+            <p><strong>📖 Guia do Instrutor Oracle APEX</strong></p>
+            <p>Visualize o PDF original à esquerda e a tradução em português à direita</p>
+        </div>
+        <div class="page-container" id="page-1">
+            <div class="page-image-section">
+                <h3>📄 Página 1 - PDF Original</h3>
+                <img src="images/page_001.png" alt="Página 1" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(1)">
+                    🌐 Traduzir Página 1 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-1">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-2">
+            <div class="page-image-section">
+                <h3>📄 Página 2 - PDF Original</h3>
+                <img src="images/page_002.png" alt="Página 2" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(2)">
+                    🌐 Traduzir Página 2 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-2">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-3">
+            <div class="page-image-section">
+                <h3>📄 Página 3 - PDF Original</h3>
+                <img src="images/page_003.png" alt="Página 3" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(3)">
+                    🌐 Traduzir Página 3 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-3">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-4">
+            <div class="page-image-section">
+                <h3>📄 Página 4 - PDF Original</h3>
+                <img src="images/page_004.png" alt="Página 4" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(4)">
+                    🌐 Traduzir Página 4 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-4">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-5">
+            <div class="page-image-section">
+                <h3>📄 Página 5 - PDF Original</h3>
+                <img src="images/page_005.png" alt="Página 5" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(5)">
+                    🌐 Traduzir Página 5 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-5">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-6">
+            <div class="page-image-section">
+                <h3>📄 Página 6 - PDF Original</h3>
+                <img src="images/page_006.png" alt="Página 6" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(6)">
+                    🌐 Traduzir Página 6 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-6">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-7">
+            <div class="page-image-section">
+                <h3>📄 Página 7 - PDF Original</h3>
+                <img src="images/page_007.png" alt="Página 7" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(7)">
+                    🌐 Traduzir Página 7 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-7">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-8">
+            <div class="page-image-section">
+                <h3>📄 Página 8 - PDF Original</h3>
+                <img src="images/page_008.png" alt="Página 8" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(8)">
+                    🌐 Traduzir Página 8 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-8">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-9">
+            <div class="page-image-section">
+                <h3>📄 Página 9 - PDF Original</h3>
+                <img src="images/page_009.png" alt="Página 9" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(9)">
+                    🌐 Traduzir Página 9 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-9">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-10">
+            <div class="page-image-section">
+                <h3>📄 Página 10 - PDF Original</h3>
+                <img src="images/page_010.png" alt="Página 10" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(10)">
+                    🌐 Traduzir Página 10 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-10">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-11">
+            <div class="page-image-section">
+                <h3>📄 Página 11 - PDF Original</h3>
+                <img src="images/page_011.png" alt="Página 11" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(11)">
+                    🌐 Traduzir Página 11 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-11">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-12">
+            <div class="page-image-section">
+                <h3>📄 Página 12 - PDF Original</h3>
+                <img src="images/page_012.png" alt="Página 12" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(12)">
+                    🌐 Traduzir Página 12 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-12">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-13">
+            <div class="page-image-section">
+                <h3>📄 Página 13 - PDF Original</h3>
+                <img src="images/page_013.png" alt="Página 13" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(13)">
+                    🌐 Traduzir Página 13 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-13">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-14">
+            <div class="page-image-section">
+                <h3>📄 Página 14 - PDF Original</h3>
+                <img src="images/page_014.png" alt="Página 14" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(14)">
+                    🌐 Traduzir Página 14 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-14">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-15">
+            <div class="page-image-section">
+                <h3>📄 Página 15 - PDF Original</h3>
+                <img src="images/page_015.png" alt="Página 15" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(15)">
+                    🌐 Traduzir Página 15 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-15">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-16">
+            <div class="page-image-section">
+                <h3>📄 Página 16 - PDF Original</h3>
+                <img src="images/page_016.png" alt="Página 16" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(16)">
+                    🌐 Traduzir Página 16 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-16">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-17">
+            <div class="page-image-section">
+                <h3>📄 Página 17 - PDF Original</h3>
+                <img src="images/page_017.png" alt="Página 17" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(17)">
+                    🌐 Traduzir Página 17 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-17">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-18">
+            <div class="page-image-section">
+                <h3>📄 Página 18 - PDF Original</h3>
+                <img src="images/page_018.png" alt="Página 18" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(18)">
+                    🌐 Traduzir Página 18 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-18">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-19">
+            <div class="page-image-section">
+                <h3>📄 Página 19 - PDF Original</h3>
+                <img src="images/page_019.png" alt="Página 19" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(19)">
+                    🌐 Traduzir Página 19 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-19">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-20">
+            <div class="page-image-section">
+                <h3>📄 Página 20 - PDF Original</h3>
+                <img src="images/page_020.png" alt="Página 20" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(20)">
+                    🌐 Traduzir Página 20 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-20">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-21">
+            <div class="page-image-section">
+                <h3>📄 Página 21 - PDF Original</h3>
+                <img src="images/page_021.png" alt="Página 21" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(21)">
+                    🌐 Traduzir Página 21 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-21">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-22">
+            <div class="page-image-section">
+                <h3>📄 Página 22 - PDF Original</h3>
+                <img src="images/page_022.png" alt="Página 22" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(22)">
+                    🌐 Traduzir Página 22 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-22">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-23">
+            <div class="page-image-section">
+                <h3>📄 Página 23 - PDF Original</h3>
+                <img src="images/page_023.png" alt="Página 23" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(23)">
+                    🌐 Traduzir Página 23 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-23">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-24">
+            <div class="page-image-section">
+                <h3>📄 Página 24 - PDF Original</h3>
+                <img src="images/page_024.png" alt="Página 24" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(24)">
+                    🌐 Traduzir Página 24 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-24">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-25">
+            <div class="page-image-section">
+                <h3>📄 Página 25 - PDF Original</h3>
+                <img src="images/page_025.png" alt="Página 25" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(25)">
+                    🌐 Traduzir Página 25 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-25">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-26">
+            <div class="page-image-section">
+                <h3>📄 Página 26 - PDF Original</h3>
+                <img src="images/page_026.png" alt="Página 26" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(26)">
+                    🌐 Traduzir Página 26 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-26">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-27">
+            <div class="page-image-section">
+                <h3>📄 Página 27 - PDF Original</h3>
+                <img src="images/page_027.png" alt="Página 27" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(27)">
+                    🌐 Traduzir Página 27 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-27">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-28">
+            <div class="page-image-section">
+                <h3>📄 Página 28 - PDF Original</h3>
+                <img src="images/page_028.png" alt="Página 28" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(28)">
+                    🌐 Traduzir Página 28 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-28">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-29">
+            <div class="page-image-section">
+                <h3>📄 Página 29 - PDF Original</h3>
+                <img src="images/page_029.png" alt="Página 29" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(29)">
+                    🌐 Traduzir Página 29 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-29">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-30">
+            <div class="page-image-section">
+                <h3>📄 Página 30 - PDF Original</h3>
+                <img src="images/page_030.png" alt="Página 30" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(30)">
+                    🌐 Traduzir Página 30 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-30">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-31">
+            <div class="page-image-section">
+                <h3>📄 Página 31 - PDF Original</h3>
+                <img src="images/page_031.png" alt="Página 31" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(31)">
+                    🌐 Traduzir Página 31 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-31">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-32">
+            <div class="page-image-section">
+                <h3>📄 Página 32 - PDF Original</h3>
+                <img src="images/page_032.png" alt="Página 32" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(32)">
+                    🌐 Traduzir Página 32 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-32">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-33">
+            <div class="page-image-section">
+                <h3>📄 Página 33 - PDF Original</h3>
+                <img src="images/page_033.png" alt="Página 33" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(33)">
+                    🌐 Traduzir Página 33 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-33">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-34">
+            <div class="page-image-section">
+                <h3>📄 Página 34 - PDF Original</h3>
+                <img src="images/page_034.png" alt="Página 34" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(34)">
+                    🌐 Traduzir Página 34 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-34">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-35">
+            <div class="page-image-section">
+                <h3>📄 Página 35 - PDF Original</h3>
+                <img src="images/page_035.png" alt="Página 35" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(35)">
+                    🌐 Traduzir Página 35 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-35">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-36">
+            <div class="page-image-section">
+                <h3>📄 Página 36 - PDF Original</h3>
+                <img src="images/page_036.png" alt="Página 36" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(36)">
+                    🌐 Traduzir Página 36 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-36">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-37">
+            <div class="page-image-section">
+                <h3>📄 Página 37 - PDF Original</h3>
+                <img src="images/page_037.png" alt="Página 37" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(37)">
+                    🌐 Traduzir Página 37 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-37">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="page-container" id="page-38">
+            <div class="page-image-section">
+                <h3>📄 Página 38 - PDF Original</h3>
+                <img src="images/page_038.png" alt="Página 38" class="page-image" onclick="zoomImage(this)" />
+            </div>
+            <div class="translation-panel">
+                <h4>🇧🇷 Tradução em Português</h4>
+                <button class="translate-button" onclick="translatePage(38)">
+                    🌐 Traduzir Página 38 com Google Translate
+                </button>
+                <div class="translation-note">
+                    <strong>💡 Dica:</strong> Clique no botão acima para traduzir esta página automaticamente usando Google Translate. Ou use o PDF original à esquerda como referência.
+                </div>
+                <div class="translation-content" id="translation-38">
+                    <p><em>Clique no botão "Traduzir" acima para ver o conteúdo em português.</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+        <img src="" alt="Imagem ampliada" class="zoom-image" id="zoomImage" />
+    </div>
+    
+    <script>
+        function zoomImage(img) {
+            const overlay = document.getElementById('zoomOverlay');
+            const zoomImg = document.getElementById('zoomImage');
+            zoomImg.src = img.src;
+            overlay.classList.add('active');
+        }
+        
+        function closeZoom() {
+            document.getElementById('zoomOverlay').classList.remove('active');
+        }
+        
+        function setActive(element) {
+            document.querySelectorAll('.toc-item a').forEach(a => {
+                a.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        }
+        
+        function toggleMenu() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Marca item ativo ao rolar
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.page-container');
+            const menuItems = document.querySelectorAll('.toc-item a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // Função para traduzir página usando Google Translate
+        function translatePage(pageNum) {
+            const translationDiv = document.getElementById('translation-' + pageNum);
+            const button = event.target;
+            
+            // Mostra instruções de como usar Google Translate
+            translationDiv.innerHTML = `
+                <div class="translation-note" style="background: #fff3cd; border-left-color: #ffc107;">
+                    <strong>📝 Como traduzir:</strong>
+                    <ol style="margin: 10px 0; padding-left: 20px;">
+                        <li>Abra uma nova aba no navegador</li>
+                        <li>Acesse: <a href="https://translate.google.com" target="_blank">translate.google.com</a></li>
+                        <li>Cole o texto da imagem do PDF à esquerda</li>
+                        <li>Selecione: Inglês → Português</li>
+                        <li>Copie a tradução e cole aqui abaixo</li>
+                    </ol>
+                </div>
+                <div style="margin-top: 20px;">
+                    <textarea id="translation-text-${pageNum}" 
+                              placeholder="Cole aqui a tradução da página ${pageNum}..." 
+                              style="width: 100%; min-height: 300px; padding: 15px; border: 2px solid #ddd; border-radius: 4px; font-family: inherit; font-size: 1em; line-height: 1.6;"></textarea>
+                    <button onclick="saveTranslation(${pageNum})" 
+                            style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; margin-top: 10px; cursor: pointer;">
+                        💾 Salvar Tradução
+                    </button>
+                </div>
+            `;
+            
+            button.textContent = '✅ Área de Tradução Aberta';
+            button.disabled = true;
+            button.style.background = '#28a745';
+        }
+        
+        function saveTranslation(pageNum) {
+            const textarea = document.getElementById('translation-text-' + pageNum);
+            const translationDiv = document.getElementById('translation-' + pageNum);
+            
+            if (textarea.value.trim()) {
+                translationDiv.innerHTML = `
+                    <div style="background: #d4edda; border-left: 4px solid #28a745; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+                        <strong>✅ Tradução salva!</strong>
+                    </div>
+                    <div style="white-space: pre-wrap; line-height: 1.8;">${textarea.value}</div>
+                    <button onclick="editTranslation(${pageNum})" 
+                            style="background: #ffc107; color: #333; border: none; padding: 8px 15px; border-radius: 4px; margin-top: 10px; cursor: pointer;">
+                        ✏️ Editar Tradução
+                    </button>
+                `;
+                
+                // Salva no localStorage
+                localStorage.setItem('translation-page-' + pageNum, textarea.value);
+            }
+        }
+        
+        function editTranslation(pageNum) {
+            const saved = localStorage.getItem('translation-page-' + pageNum);
+            const translationDiv = document.getElementById('translation-' + pageNum);
+            
+            translationDiv.innerHTML = `
+                <textarea id="translation-text-${pageNum}" 
+                          style="width: 100%; min-height: 300px; padding: 15px; border: 2px solid #ddd; border-radius: 4px; font-family: inherit; font-size: 1em; line-height: 1.6;">${saved || ''}</textarea>
+                <button onclick="saveTranslation(${pageNum})" 
+                        style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; margin-top: 10px; cursor: pointer;">
+                    💾 Salvar Tradução
+                </button>
+            `;
+        }
+        
+        // Carrega traduções salvas ao abrir a página
+        window.addEventListener('load', () => {
+            for (let i = 1; i <= 38; i++) {
+                const saved = localStorage.getItem('translation-page-' + i);
+                if (saved) {
+                    const translationDiv = document.getElementById('translation-' + i);
+                    if (translationDiv && !translationDiv.querySelector('textarea')) {
+                        translationDiv.innerHTML = `
+                            <div style="background: #d4edda; border-left: 4px solid #28a745; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+                                <strong>✅ Tradução salva anteriormente</strong>
+                            </div>
+                            <div style="white-space: pre-wrap; line-height: 1.8;">${saved}</div>
+                            <button onclick="editTranslation(${i})" 
+                                    style="background: #ffc107; color: #333; border: none; padding: 8px 15px; border-radius: 4px; margin-top: 10px; cursor: pointer;">
+                                ✏️ Editar Tradução
+                            </button>
+                        `;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

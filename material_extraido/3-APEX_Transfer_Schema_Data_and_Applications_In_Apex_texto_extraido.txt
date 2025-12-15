@@ -1,0 +1,395 @@
+=== PÁGINA 1 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+1 
+Transfer Schema, Data and Applications in Oracle 
+APEX 
+ 
+These instructions detail the steps required to transfer a schema from one Oracle APEX Instance to 
+another. The order in which the steps must be completed for success are described below. 
+ 
+Steps: 
+1. Backup Schema Objects to a Text File on Local Storage 
+In this step you will create a text file containing all of the Schema Objects including the Object 
+Types: Function, Index, Package, Procedure, Sequence, Synonym, Table, Trigger, View, 
+Database Link, Type, and Materialized View.  
+ 
+2. Backup Table Data 
+ 
+In this step, you will backup and save the associated Table data from the Schema exported in 
+Step 1. This step (Step 2) must be repeated for each Table in the exported Schema.  
+ 
+3. Upload DDL from Text File to a New Schema
+ 
+In this step, you will upload the DDL text file from Step 1 to the new Schema as a script and 
+run the script. 
+ 
+4. Restore Table Data 
+In this step, you will load the backed up and saved Table data from Step 2 to the new APEX 
+instance. This step (Step 4) must be repeated for each Table in the imported Schema.  
+ 
+5. Exporting an APEX Application 
+In this step, you will create a script to export an Oracle APEX Application. 
+ 
+6. Importing an APEX Application to a New Workspace 
+In this step, you will import the exported script from step 5 to the new Schema. 
+  
+
+=== PÁGINA 2 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+2 
+Backup Schema Objects to a Text File on Local Storage 
+1. Enter the SQL Workshop.  
+   
+ 
+2. Select Utilities.   
+ 
+ 
+3. Select Generate DDL. 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 3 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+3 
+Note: You can shortcut APEX menu navigation by using the drop down arrows at the top of 
+the APEX window.  In this case click on SQL Workshop, select Utilities, select Generate DDL. 
+ 
+ 
+4. Select Create Script.     
+ 
+ 
+
+
+=== PÁGINA 4 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+4 
+5. Select the Schema you wish to backup from the drop down, and then click Next.
+   
+ 
+6. Select the Display Inline radio button and check the Check All property.  Click Next.
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 5 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+5 
+7. Select the Display Inline radio button and check the Check All property. Click Generate 
+DDL. 
+   
+Note: This may take a few minutes to generate.  
+ 
+8. Select all generated DDL and click Ctrl+C to copy all.
+ 
+ 
+
+
+=== PÁGINA 6 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+6 
+9. Open Notepad or other text editor and paste DDL in.  Then save the text file to local storage.
+ 
+ 
+Backup Table Data 
+1. Enter the SQL Workshop.    
+  
+ 
+2. Select Utilities.     
+ 
+ 
+
+
+=== PÁGINA 7 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+7 
+3. Select Data Workshop.    
+  
+ 
+4. Select Unload Data, Text Format and Next.  
+ 
+ 
+Note: Select XML format if backing up data containing some non-textual contents. 
+ 
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 8 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+8 
+5. Select the following: 
+Schema: Select the Schema the table resides in from the Schema drop down list 
+Table: Select the Table to back up from the Table drop down list 
+Columns:  Select all the columns from the Columns list once populated (Note: Use 
+Shift+Mouse click to select all columns) 
+Click Next. 
+  
+ 
+
+
+=== PÁGINA 9 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+9 
+6. In the Unload to Text - Options screen, click the check box for Include Column Names, and 
+then click Unload Data.   
+ 
+ 
+7. You will see that the file downloaded to your default downloads folder in your downloads bar 
+at the bottom of your screen.  Click the dropdown arrow to open or show in folder.    
+ 
+ 
+ 
+
+
+=== PÁGINA 10 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+10 
+Upload DDL from Text File to a New Schema 
+Once the DDL has been successfully generated, you can upload it from the text file on local storage 
+to another APEX Instance.      
+1. Logon to the new APEX instance.    
+ 
+2. Enter the SQL Workshop.  
+   
+ 
+3. Select SQL Scripts. 
+ 
+ 
+4. Select Upload.    
+  
+ 
+ 
+ 
+ 
+
+
+=== PÁGINA 11 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+11 
+5. Browse to the stored text file and select the file.  Then return to Upload Script and then click 
+Upload. 
+ 
+ 
+6. Once completed, you will be forwarded to SQL Scripts within SQL Workshop where you will 
+see the newly uploaded text file (script). 
+ 
+7. Locate the script you wish to run from the list, and then click Run.  
+ 
+ 
+8. You will be asked to confirm running the script. Click Run Now. 
+ 
+
+
+=== PÁGINA 12 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+12 
+ 
+9. Once completed, you will be forwarded to view the results.
+ 
+ 
+Restore Table Data 
+To complete the transfer of table data, you must now load the saved data into the newly created 
+tables. 
+1. Enter the SQL Workshop.  
+    
+2. Select Utilities.   
+ 
+ 
+
+
+=== PÁGINA 13 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+13 
+3. Select Data Workshop.  
+ 
+ 
+4. Select Load Data. 
+   
+ 
+ 
+
+=== PÁGINA 14 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+14 
+5. Click Choose File, and then select the stored file containing the data backup on local storage. 
+ 
+ 
+6. Confirm the selected file is mapping correctly to the table columns, and then click Load Data.  
+ 
+ 
+
+
+=== PÁGINA 15 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+15 
+7. Once completed, you will receive a confirmation message.  Click View Table to be forwarded 
+to the Object Browser where you will see the newly imported file and can check the results.
+ 
+You will see all the database objects imported into your schema, but data will be only loaded 
+for tables where the data has been backed up and restored. 
+ 
+  
+ 
+ 
+
+
+=== PÁGINA 16 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+16 
+Exporting an APEX application  
+1. Click on the App Builder icon.    
+  
+ 
+2. On the Application Builder home page, click Workspace Utilities.   
+  
+ 
+3. Click Export.   
+ 
+ 
+
+
+=== PÁGINA 17 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+17 
+4. Click Applications.
+  
+ 
+5. Under Choose Application, select the application to export. 
+ 
+ 
+
+
+=== PÁGINA 18 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+18 
+6. Choose your Export Preferences:  
+ 
+ 
+
+
+=== PÁGINA 19 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+19 
+7. Click Export.
+ 
+ 
+8. You will see file downloaded to your default downloads folder in your downloads bar at the 
+bottom of your screen.  Click the dropdown arrow to open or show in Folder and save to local 
+storage.     
+  
+ 
+Importing an APEX Application to a New Workspace 
+Once the script has been successfully created, you can now import it from local storage to another 
+APEX instance. 
+1. Logon to the new APEX instance.      
+ 
+2. Click on the App Builder icon.
+      
+ 
+
+
+=== PÁGINA 20 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+20 
+3. Click Import.
+ 
+ 
+4. Click Choose File and navigate to the file created in the previous step. Verify that File Type is 
+set to Application, Page or Component Export, and then click Next.
+ 
+ 
+
+
+=== PÁGINA 21 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+21 
+5. To install the file, click Next.    
+  
+ 
+6. Click Install Application.   
+ 
+
+
+=== PÁGINA 22 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+22 
+7. Click Next. 
+  
+ 
+8. Click Install. 
+   
+ 
+ 
+ 
+
+
+=== PÁGINA 23 ===
+ 
+Copyright © 2024, Oracle and/or its affiliates. Oracle®, Java, MySQL and NetSuite are registered trademarks of Oracle and/or its affiliates. Other 
+names may be trademarks of their respective owners.  
+23 
+9. You should receive a confirmation message that the application has been successfully 
+installed.  Click Run Application to view the application, or return to App Builder to see the 
+application listed there. 
+   
+ 
+10.  Log in to workspace and view imported application.
+ 
+ 
+ 
+ 
+ 
+  
+

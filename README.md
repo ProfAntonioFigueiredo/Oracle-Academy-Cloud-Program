@@ -1,20 +1,20 @@
 # Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+Sobre o Oracle Academy Cloud Program
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+A Oracle Academy fornece acesso gratuito para o Oracle Cloud Free Tier, que consiste em uma integração completa de tecnologias da Oracle e de código aberto baseada em padrões, que possibilita aos usuários desenvolver, implementar, integrar, proteger e gerenciar aplicações empresariais de maneira eficiente.
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+Com as contas do Oracle Academy Cloud Program, é possível:
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+Ensinar e aprender com Oracle Autonomous Database na plataforma Oracle Cloud
+Acessar Compute VM, Oracle APEX, SQL Developer, além de recursos de armazenamento e de rede
+Trabalhar com Oracle, MySQL, NoSQL, Big Data e databases de código aberto
+Realizar desenvolvimentos utilizando Java, Node.js, Python, PHP e Ruby
+Com seus créditos na nuvem, você tem acesso a:
+
+USD 300 para explorar os serviços em nuvem disponíveis no Oracle Academy Cloud Credit Program, válido por 365 dias
+Requisitos da conta na nuvem
+É necessário que os alunos tenham atingido a maioridade legal em seu país de residência para usar uma conta da Oracle Academy Cloud.
+
+Se as contas permanecerem sem uso por 90 dias, elas serão desativadas.
+
